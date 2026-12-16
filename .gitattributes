@@ -3,3 +3,4 @@
 *.pdf binary
 docs/index.html linguist-generated=true
 docs/operations.html linguist-generated=true
+skills/claude-codex-review/scripts/engine/** linguist-generated=true

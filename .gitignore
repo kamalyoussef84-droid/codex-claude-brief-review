@@ -1,6 +1,8 @@
 # Operator content and generated reports
 /private/
 /runs/
+.brief-review/
+runtime.local.json
 .env
 .env.*
 *.key

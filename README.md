@@ -1,10 +1,12 @@
-# Brief Review · Codex + Claude
+# Claude + Codex Review
 
 Give two reviewers the same files. See where they agree, where they disagree, and which page or drawing detail each one used.
 
 **PDFs and scans** · **Engineering drawings** · **Images** · **Markdown, text and CSV** · **No npm dependencies**
 
-[Try the example](#try-the-example) · [Review your own files](#review-your-own-files) · [Read the evidence guide](docs/document-review.md) · [Check data handling](SECURITY.md)
+[Install the skill](#install-the-skill) · [Try the example](#try-the-example) · [Review your own files](#review-your-own-files) · [Evidence guide](docs/document-review.md) · [Data handling](SECURITY.md)
+
+**Use it from a conversation.** In Codex, type `$claude-codex-review`. In Claude Code, type `/claude-codex-review`. Ask for a second opinion, a side-by-side review or a local preview. The original Brief Review CLI works independently.
 
 ![Interactive review of a fictional display stand. Both reviewers flag the 14 mm callout against the 16 mm requirement. The evidence panel includes the exact quote and enlarged drawing detail.](docs/evidence.png)
 
@@ -20,6 +22,27 @@ One line in a [two-page comparison](examples/stand) can change an order. Both Co
 | Assembly is included | Unclear | Unclear | Open | No explicit term |
 
 **Agreement and evidence are separate.** A quote can match the page and still miss the point. A box on an image shows where a reviewer looked. Verify the callout yourself.
+
+## Install the skill
+
+[Download the skill ZIP](https://github.com/kamalyoussef84-droid/codex-claude-brief-review/releases/download/v0.3.0/claude-codex-review.zip) · [Inspect the skill](skills/claude-codex-review/SKILL.md) · [Installation and troubleshooting](docs/skill.md)
+
+**Codex** · Paste this request into Codex with the built-in skill installer available.
+
+```text
+Use $skill-installer to install https://github.com/kamalyoussef84-droid/codex-claude-brief-review/tree/v0.3.0/skills/claude-codex-review
+```
+
+**Claude Code** · Extract the ZIP and copy the entire `claude-codex-review` folder into `~/.claude/skills/`. Keep `SKILL.md`, `agents/` and `scripts/` together.
+
+Start a new session and try the offline text demo with Node.js 22 or later.
+
+| App | Prompt |
+|---|---|
+| Codex | `$claude-codex-review Run the offline text demo. No live calls.` |
+| Claude Code | `/claude-codex-review Run the offline text demo. No live calls.` |
+
+Document reviews also require [two Python packages](docs/skill.md#enable-pdfs-and-images). Live reviews use the selected CLI accounts and may incur charges. Review [what is shared](SECURITY.md) before sending files.
 
 ## Try the example
 
