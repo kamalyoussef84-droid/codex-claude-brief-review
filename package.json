@@ -1,0 +1,14 @@
+{
+  "name": "codex-claude-brief-review",
+  "version": "0.2.0",
+  "private": true,
+  "description": "Compare Codex and Claude reviews of documents, drawings and briefs with quotes, visual evidence and a portable report.",
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "test": "node --test",
+    "demo": "node relay.mjs demo",
+    "showcase": "node relay.mjs showcase",
+    "doctor": "node relay.mjs doctor"
+  }
+}

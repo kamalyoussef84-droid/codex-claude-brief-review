@@ -1,0 +1,148 @@
+# Brief Review · Codex + Claude
+
+Give two reviewers the same files. See where they agree, where they disagree, and which page or drawing detail each one used.
+
+**PDFs and scans** · **Engineering drawings** · **Images** · **Markdown, text and CSV** · **No npm dependencies**
+
+[Try the example](#try-the-example) · [Review your own files](#review-your-own-files) · [Read the evidence guide](docs/document-review.md) · [Check data handling](SECURITY.md)
+
+![Interactive review of a fictional display stand. Both reviewers flag the 14 mm callout against the 16 mm requirement. The evidence panel includes the exact quote and enlarged drawing detail.](docs/evidence.png)
+
+## The drawing says 14 mm. The brief says 16 mm.
+
+One line in a [two-page comparison](examples/stand) can change an order. Both Codex and Claude caught the discrepancy in a live test with a fictional brief and an image-only drawing. They also left a different question open. Neither document says whether assembly is included.
+
+| Statement | Codex | Claude | Comparison | Evidence |
+|---|---|---|---|---|
+| Four pockets per stand are required | Supports | Supports | Agree | Exact wording in the brief |
+| The drawing matches the required gap | Contradicts | Contradicts | Agree | 16 mm in the brief, 14 mm in Detail A |
+| Three stands fit the budget | Supports | Supports | Agree | 3 × $240 = $720 against $750 |
+| Assembly is included | Unclear | Unclear | Open | No explicit term |
+
+**Agreement and evidence are separate.** A quote can match the page and still miss the point. A box on an image shows where a reviewer looked. Verify the callout yourself.
+
+## Try the example
+
+**No setup** — Download and extract the repository, then open [docs/index.html](docs/index.html) in a browser. This standalone report contains the recorded live review of the fictional documents. It works offline. GitHub's file viewer shows the source code.
+
+**See a reviewer change its mind** — With the [document setup](#document-setup) installed, run the scripted example below. It needs no provider account.
+
+```sh
+node relay.mjs showcase
+```
+
+Open the printed `review.html` path. Switch to **Independent**, choose **Disagree**, and select Q2. Enlarge the drawing. Switch to **Cross-review** to see the corrected reading. The screenshot shows this scripted example. The recorded run above reached the same final verdicts without an initial disagreement.
+
+**Only have Node?** Run `node relay.mjs demo` for a scripted [badge order](examples/badges.md). Read the [live exchange](docs/live-review.md) and run `node examples/check-badges.mjs` to verify its arithmetic.
+
+## Document setup
+
+Use [Node.js 22+](https://nodejs.org/en/download) and Python 3.12. From the repository root, run the commands for your operating system.
+
+<details open>
+<summary>Windows · PowerShell</summary>
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+$env:RELAY_PYTHON = (Resolve-Path .\.venv\Scripts\python.exe).Path
+node relay.mjs showcase
+```
+
+</details>
+
+<details>
+<summary>Linux or macOS</summary>
+
+```sh
+python3 -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt
+export RELAY_PYTHON="$PWD/.venv/bin/python"
+node relay.mjs showcase
+```
+
+</details>
+
+Set `RELAY_PYTHON` again in a new shell, or activate the virtual environment. The two Python packages handle local document rendering. Short text discussions use Node alone.
+
+## Review your own files
+
+### 1. Inspect what would be sent
+
+```sh
+node relay.mjs review examples/stand/brief.pdf examples/stand/scan.pdf --checks examples/stand/checks.txt
+```
+
+Open the local preview. Check every selected page and its extracted text. Click **Select detail** and drag over a small drawing label to generate a `--focus` option. Previewing sends nothing.
+
+### 2. Add the detail and check the result
+
+```sh
+node relay.mjs review examples/stand/brief.pdf examples/stand/scan.pdf --checks examples/stand/checks.txt --focus D2P1:60,45,29,16
+```
+
+This adds an enlarged region of file 2, page 1. **The full page is still included.** For a large sheet, use `--tiles` to add four overlapping views. Export native CAD drawings to PDF or a supported image first.
+
+### 3. Run both reviewers when sharing is authorized
+
+Install and sign in to [Codex CLI](https://developers.openai.com/codex/cli/) and [Claude Code](https://code.claude.com/docs/en/overview). The version check does not test account access or quota.
+
+```sh
+node relay.mjs doctor
+node relay.mjs review examples/stand/brief.pdf examples/stand/scan.pdf --checks examples/stand/checks.txt --focus D2P1:60,45,29,16 --live
+```
+
+**Live runs send selected content to both providers and can consume paid usage.** The example makes four CLI calls. Omitting `--checks` adds two calls for the reviewers to propose checks. Later rounds share prior answers between providers. See [SECURITY.md](SECURITY.md) before using private files.
+
+### 4. Inspect the evidence
+
+Each run gets its own directory under `runs/`. Select a statement to see quotes and image regions. Click a citation to inspect the source. Filter by **Disagree**, **Open** or **Changed**. Print the current selection with its evidence or use the exports.
+
+| File | What it contains |
+|---|---|
+| `review.html` | Self-contained report with filters, round history, source viewer and print layout |
+| `review.csv` | Latest comparison with evidence, reviewer changes and a file key |
+| `review.md` | Every comparison round and a local image index |
+| `review.json` | Source hashes, pages, view coordinates, raw answers and structured findings |
+
+## Beyond drawings
+
+Try a shipping policy against an order export. Order A17 has 12 units and a $9 shipping fee. Does the policy allow it?
+
+Open [docs/operations.html](docs/operations.html) locally for a second recorded review. The reviewers generated six statements from the policy and the CSV, found the fee discrepancy and left the collection policy open. This example used `--rounds 0` without a checklist. The command below previews a shorter checklist you can edit.
+
+```sh
+node relay.mjs review examples/operations/terms.md examples/operations/orders.csv --checks examples/operations/checks.txt
+```
+
+| Task | Files | Example statement |
+|---|---|---|
+| Procurement | Quote PDF and bill of quantities CSV | The quoted price covers every line item. |
+| Product QA | Screenshot and release criteria | The checkout shows the shipping fee before payment. |
+| Operations | Policy and order export | Order A17 qualifies for free shipping. |
+| Research | Paper and summary | The sample size in the summary matches Table 2. |
+| Engineering | Specification and drawing PDFs | Detail A agrees with the required clearance. |
+
+Write up to ten short statements in a UTF-8 text file. For an exploratory review, omit `--checks` and inspect the proposed statements in the report. For a single text question, try `node relay.mjs discuss examples/badges.md` or `node relay.mjs ask claude examples/badges.md`. Both preview the plan until you add `--live`.
+
+## How it works
+
+Both reviewers see the same statements and sources. They answer independently. The host saves both answers before either reviewer sees the pair. Each later round uses the same completed pair from the preceding round. The report compares verdicts by statement ID and checks quotations against the cited page. No tie-breaking model chooses a winner.
+
+Use `--rounds 0` for independent document reviews only. The default is one cross-review. Runs stop on a failed call and retain partial results. There are no automatic retries. [Document protocol and limits](docs/document-review.md) · [How the short brief workflow works](docs/how-it-works.md)
+
+## Development
+
+```sh
+node --test
+node examples/check-badges.mjs
+node relay.mjs review --help
+```
+
+Offline tests cover both adapters, review ordering, document parsing, scan handling, report rendering and failure cases. [CI](.github/workflows/test.yml) targets Node 22 and 24 on Windows, macOS and Linux. See [CONTRIBUTING.md](CONTRIBUTING.md). Use synthetic examples in issues.
+
+## Related work
+
+Multi-agent debate has been studied in [Du et al. (2023)](https://arxiv.org/abs/2305.14325). Related projects include [OpenAI's Codex plugin for Claude Code](https://github.com/openai/codex-plugin-cc), [codex-debate](https://github.com/octanevz/codex-debate) and [a file-based dual review skill](https://github.com/Serg2000Mr/claude-codex-review-skill).
+
+Brief Review is an independent project. It requires no MCP server or editor plugin and is unaffiliated with OpenAI and Anthropic.

@@ -1,0 +1,19 @@
+# Operator content and generated reports
+/private/
+/runs/
+.env
+.env.*
+*.key
+*.pem
+*.log
+*.zip
+node_modules/
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+.claude/
+.codex/
+__pycache__/
+*.pyc
+.venv/
