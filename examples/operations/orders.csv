@@ -1,0 +1,4 @@
+order,units,shipping_usd,dispatch_method
+A17,12,9,courier
+A18,15,0,courier
+A19,2,0,collection
