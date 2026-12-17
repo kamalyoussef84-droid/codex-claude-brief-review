@@ -1,5 +1,6 @@
 ---
 name: claude-codex-review
+license: MIT
 description: "Use for an explicitly requested Codex or Claude second opinion, a review by both assistants, or a Claude + Codex Review demo. Compare a question, draft, PDF, drawing, scan, image, policy or CSV and report agreements, disagreements and evidence. Skip ordinary solo reviews."
 ---
 
