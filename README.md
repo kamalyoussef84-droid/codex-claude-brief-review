@@ -6,7 +6,7 @@
 
 [![Claude + Codex Review. Replay the automatic exchange on a fictional badge order.](docs/preview.png)](https://kamalyoussef84-droid.github.io/codex-claude-brief-review/)
 
-[![Offline checks](https://github.com/kamalyoussef84-droid/codex-claude-brief-review/actions/workflows/test.yml/badge.svg)](https://github.com/kamalyoussef84-droid/codex-claude-brief-review/actions/workflows/test.yml) [![Release](https://img.shields.io/github/v/release/kamalyoussef84-droid/codex-claude-brief-review)](https://github.com/kamalyoussef84-droid/codex-claude-brief-review/releases/latest)
+[![Offline checks](https://github.com/kamalyoussef84-droid/codex-claude-brief-review/actions/workflows/test.yml/badge.svg)](https://github.com/kamalyoussef84-droid/codex-claude-brief-review/actions/workflows/test.yml) [![License MIT](https://img.shields.io/badge/license-MIT-3b8754)](LICENSE) [![Release](https://img.shields.io/github/v/release/kamalyoussef84-droid/codex-claude-brief-review)](https://github.com/kamalyoussef84-droid/codex-claude-brief-review/releases/latest)
 
 ### Both said 175. One counted the leftovers wrong.
 
@@ -181,3 +181,7 @@ Offline tests cover both adapters, review ordering, document parsing, scan handl
 Multi-agent debate has been studied in [Du et al. (2023)](https://arxiv.org/abs/2305.14325). Related projects include [OpenAI's Codex plugin for Claude Code](https://github.com/openai/codex-plugin-cc), [codex-debate](https://github.com/octanevz/codex-debate) and [a file-based dual review skill](https://github.com/Serg2000Mr/claude-codex-review-skill).
 
 Claude + Codex Review is an independent project. It requires no MCP server or editor plugin and is unaffiliated with OpenAI and Anthropic.
+
+## License
+
+Claude + Codex Review is available under the [MIT License](LICENSE). Keep the copyright and license notice with copies of the software. Claude Code and Codex are separate products with their own terms.
