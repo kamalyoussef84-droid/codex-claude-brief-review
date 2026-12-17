@@ -1,6 +1,7 @@
 * text=auto eol=lf
 *.png binary
 *.pdf binary
-docs/index.html linguist-generated=true
+*.mp4 binary
+docs/drawing.html linguist-generated=true
 docs/operations.html linguist-generated=true
 skills/claude-codex-review/scripts/engine/** linguist-generated=true

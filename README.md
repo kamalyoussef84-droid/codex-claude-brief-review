@@ -1,14 +1,18 @@
 # Claude + Codex Review
 
-Give two reviewers the same files. See where they agree, where they disagree, and which page or drawing detail each one used.
+**Claude and Codex read each other’s replies automatically.** Give them a brief, PDFs, a scanned drawing or a CSV. Each answers independently. The local tool then sends both replies back to both reviewers so they can challenge assumptions and revise their answers. You can inspect the original evidence and every change.
 
-**PDFs and scans** · **Engineering drawings** · **Images** · **Markdown, text and CSV** · **No npm dependencies**
+[**Try the interactive demo**](https://kamalyoussef84-droid.github.io/codex-claude-brief-review/) &nbsp; · &nbsp; [Watch the 26-second video](https://kamalyoussef84-droid.github.io/codex-claude-brief-review/#film) &nbsp; · &nbsp; [Install](#install-the-skill) &nbsp; · &nbsp; [How replies travel](docs/how-it-works.md)
 
-[Install the skill](#install-the-skill) · [Try the example](#try-the-example) · [Review your own files](#review-your-own-files) · [Evidence guide](docs/document-review.md) · [Data handling](SECURITY.md)
+[![Claude + Codex Review. Replay the automatic exchange on a fictional badge order.](docs/preview.png)](https://kamalyoussef84-droid.github.io/codex-claude-brief-review/)
 
-**Use it from a conversation.** In Codex, type `$claude-codex-review`. In Claude Code, type `/claude-codex-review`. Ask for a second opinion, a side-by-side review or a local preview. The original Brief Review CLI works independently.
+[![Offline checks](https://github.com/kamalyoussef84-droid/codex-claude-brief-review/actions/workflows/test.yml/badge.svg)](https://github.com/kamalyoussef84-droid/codex-claude-brief-review/actions/workflows/test.yml) [![Release](https://img.shields.io/github/v/release/kamalyoussef84-droid/codex-claude-brief-review)](https://github.com/kamalyoussef84-droid/codex-claude-brief-review/releases/latest)
 
-![Interactive review of a fictional display stand. Both reviewers flag the 14 mm callout against the 16 mm requirement. The evidence panel includes the exact quote and enlarged drawing detail.](docs/evidence.png)
+### Both said 175. One counted the leftovers wrong.
+
+In a recorded test on a fictional order, both reviewers recommended buying 175 badges. Claude’s explanation put the eight required spares inside the 23 extra badges. In the next round Codex flagged the error. After issuing 144 badges, **31** remain, including eight spares and 23 extra. Claude also withdrew a separate assumption about the staff list.
+
+[Replay the exchange](https://kamalyoussef84-droid.github.io/codex-claude-brief-review/#demo) · [Read all four original replies](docs/live-review.md) · [Check the arithmetic](examples/check-badges.mjs)
 
 ## The drawing says 14 mm. The brief says 16 mm.
 
@@ -24,6 +28,14 @@ One line in a [two-page comparison](examples/stand) can change an order. Both Co
 **Agreement and evidence are separate.** A quote can match the page and still miss the point. A box on an image shows where a reviewer looked. Verify the callout yourself.
 
 ## Install the skill
+
+For Claude Code and Codex together, run this in your project folder with Node.js 22+ and npm. Inspect the [skill source](skills/claude-codex-review) and the [Skills CLI](https://github.com/vercel-labs/skills) first.
+
+```sh
+npx skills add kamalyoussef84-droid/codex-claude-brief-review --skill claude-codex-review -a claude-code -a codex
+```
+
+This installs the skill in the project. Choose one installation method per host. The ZIP and pinned installer below are alternatives.
 
 [Download the skill ZIP](https://github.com/kamalyoussef84-droid/codex-claude-brief-review/releases/download/v0.3.0/claude-codex-review.zip) · [Inspect the skill](skills/claude-codex-review/SKILL.md) · [Installation and troubleshooting](docs/skill.md)
 
@@ -46,7 +58,7 @@ Document reviews also require [two Python packages](docs/skill.md#enable-pdfs-an
 
 ## Try the example
 
-**No setup** — Download and extract the repository, then open [docs/index.html](docs/index.html) in a browser. This standalone report contains the recorded live review of the fictional documents. It works offline. GitHub's file viewer shows the source code.
+Open the [drawing report](https://kamalyoussef84-droid.github.io/codex-claude-brief-review/drawing.html) or the [policy and order report](https://kamalyoussef84-droid.github.io/codex-claude-brief-review/operations.html) in your browser. Both use fictional inputs and recorded reviews. For offline use, download the repository and open `docs/index.html`.
 
 **See a reviewer change its mind** — With the [document setup](#document-setup) installed, run the scripted example below. It needs no provider account.
 
@@ -168,4 +180,4 @@ Offline tests cover both adapters, review ordering, document parsing, scan handl
 
 Multi-agent debate has been studied in [Du et al. (2023)](https://arxiv.org/abs/2305.14325). Related projects include [OpenAI's Codex plugin for Claude Code](https://github.com/openai/codex-plugin-cc), [codex-debate](https://github.com/octanevz/codex-debate) and [a file-based dual review skill](https://github.com/Serg2000Mr/claude-codex-review-skill).
 
-Brief Review is an independent project. It requires no MCP server or editor plugin and is unaffiliated with OpenAI and Anthropic.
+Claude + Codex Review is an independent project. It requires no MCP server or editor plugin and is unaffiliated with OpenAI and Anthropic.
