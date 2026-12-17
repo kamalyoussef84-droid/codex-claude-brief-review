@@ -5,7 +5,7 @@ description: "Check claims against pages, tables and source text. Use when the u
 
 # Document Review
 
-Read [the shared run guide](../../GUIDE.md) before starting. Resolve it relative to this file. If the subject is missing, ask for the question or file. A menu selection alone does not authorize sending files.
+Read [the shared run guide](../../GUIDE.md) before starting. Resolve it relative to this file. In Claude Code the guide is at `${CLAUDE_PLUGIN_ROOT}/GUIDE.md`. For an explicit offline demo, follow the demo route in the guide. If the subject is missing, ask for the question or file. A menu selection alone does not authorize sending files.
 
 Check titles, dates, units and revisions. Identify contradictory clauses or mismatched totals. Cite the file, page and short supporting text for each finding. Distinguish a missing reference from a contradiction.
 

@@ -5,7 +5,7 @@ description: "Get a single independent answer from Claude. Use when the user sel
 
 # Ask Claude
 
-Read [the shared run guide](../../GUIDE.md) before starting. Resolve it relative to this file. If the subject is missing, ask for the question or file. A menu selection alone does not authorize sending files.
+Read [the shared run guide](../../GUIDE.md) before starting. Resolve it relative to this file. In Claude Code the guide is at `${CLAUDE_PLUGIN_ROOT}/GUIDE.md`. For an explicit offline demo, follow the demo route in the guide. If the subject is missing, ask for the question or file. A menu selection alone does not authorize sending files.
 
 Send one focused question to Claude only. Present Claude’s conclusion separately from your own source check. If given a document, identify the relevant excerpt and make clear that only text will be shared. Never switch to two providers.
 

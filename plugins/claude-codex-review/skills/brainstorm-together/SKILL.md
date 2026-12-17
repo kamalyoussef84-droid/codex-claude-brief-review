@@ -5,7 +5,7 @@ description: "Generate alternatives and choose a small experiment. Use when the 
 
 # Brainstorm Together
 
-Read [the shared run guide](../../GUIDE.md) before starting. Resolve it relative to this file. If the subject is missing, ask for the question or file. A menu selection alone does not authorize sending files.
+Read [the shared run guide](../../GUIDE.md) before starting. Resolve it relative to this file. In Claude Code the guide is at `${CLAUDE_PLUGIN_ROOT}/GUIDE.md`. For an explicit offline demo, follow the demo route in the guide. If the subject is missing, ask for the question or file. A menu selection alone does not authorize sending files.
 
 Preserve the goal, constraints and success criteria. Merge overlapping ideas, attribute unique proposals and compare cost, effort and reversibility. Recommend one small experiment and a measurable signal to continue or stop.
 

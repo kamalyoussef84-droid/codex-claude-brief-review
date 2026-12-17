@@ -5,7 +5,7 @@ description: "Challenge a decision against its strongest objection. Use when the
 
 # AI Debate
 
-Read [the shared run guide](../../GUIDE.md) before starting. Resolve it relative to this file. If the subject is missing, ask for the question or file. A menu selection alone does not authorize sending files.
+Read [the shared run guide](../../GUIDE.md) before starting. Resolve it relative to this file. In Claude Code the guide is at `${CLAUDE_PLUGIN_ROOT}/GUIDE.md`. For an explicit offline demo, follow the demo route in the guide. If the subject is missing, ask for the question or file. A menu selection alone does not authorize sending files.
 
 State the decision, alternatives and criteria without favoring one. Trace the strongest argument on each side, how each reviewer responded, and which missing fact could reverse the recommendation. Do not force disagreement.
 

@@ -1,0 +1,14 @@
+{
+  "name": "kamal-review-tools",
+  "description": "Independent reviews and evidence checks with Claude Code and Codex.",
+  "owner": {
+    "name": "Kamal Youssef"
+  },
+  "plugins": [
+    {
+      "name": "peer-review",
+      "source": "./plugins/claude-codex-review",
+      "description": "Eight review workflows for Claude Code and Codex with automatic reply exchange and source checks."
+    }
+  ]
+}

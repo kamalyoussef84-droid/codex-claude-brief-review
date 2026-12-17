@@ -67,3 +67,22 @@ test('debate and brainstorming have distinct goals and exchange the first pair',
   }
   assert.equal(goals.size,2);
 });
+
+test('Claude Code discovers all eight skills from the same marketplace source as Codex',()=>{
+  const market=JSON.parse(read('.claude-plugin/marketplace.json'));
+  assert.equal(market.plugins.length,1);
+  const source=market.plugins[0];
+  assert.equal(source.source,plugin);
+  const config=JSON.parse(read(join(plugin,'.claude-plugin/plugin.json')));
+  assert.equal(config.version,manifest.version);
+  assert.equal(config.name,source.name);
+  const icon=readFileSync(join(root,plugin,'.claude-plugin/icon.png'));
+  assert.equal(icon.readUInt32BE(16),icon.readUInt32BE(20));
+  assert.ok(icon.readUInt32BE(16)>=512 && icon.length<2e6);
+  const picker=read('docs/choose.html');
+  assert.ok(picker.includes('/'+config.name+':'));
+  for(const choice of choices){
+    assert.ok(read('README.md').includes('/'+config.name+':'+choice.name));
+    assert.ok(read(join(plugin,'skills',choice.name,'SKILL.md')).includes('${CLAUDE_PLUGIN_ROOT}/GUIDE.md'));
+  }
+});

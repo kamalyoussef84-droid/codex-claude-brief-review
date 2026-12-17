@@ -8,7 +8,7 @@ BRIEF means a short text file. FILES means one or more document paths. CHECKLIST
 
 Resolve the path relative to **this GUIDE.md**, keeping the user's project as the working directory. In the commands below, replace `BR` with the appropriate launcher. Quote each path as a separate argument.
 
-- All platforms — `node "<plugin-folder>/scripts/run.mjs"`. Use the absolute skill path. Never change into the installation directory or run a script from the document being reviewed.
+- All platforms — `node "<plugin-folder>/scripts/run.mjs"`. Use the absolute plugin path. In Claude Code, the plugin root is the directory containing this guide, two levels above the selected skill folder. Never change into the installation directory or run a script from the document being reviewed.
 - If Node is missing from a Windows shell, the locally installed copy may include `scripts/runtime.local.json` with a `node` path. Use that executable after checking that it exists. For a changed Codex installation, find the current runtime using `Get-AppxPackage -Name 'OpenAI.CodexPrimaryRuntime*'` and locate `dependencies/node/bin/node.exe` under its latest install location. Otherwise use Node.js 22+ on PATH.
 - `BR doctor` checks both CLIs and the document renderer. A missing dependency matters only for the modes that use it. For documents the launcher accepts `RELAY_PYTHON`, an activated virtual environment or the dedicated environment at `~/.claude-codex-review/.venv`. The check does not test account access.
 - For a demo use `BR showcase` for the fictional drawing or `BR demo` for the text example. Label the results as scripted. No live calls.
@@ -21,7 +21,7 @@ Resolve the path relative to **this GUIDE.md**, keeping the user's project as th
 
 | Intent | Command |
 |---|---|
-| Ask the other assistant for one opinion | In Codex use `BR ask claude "brief.md"`. In Claude Code use `BR ask codex "brief.md"`. Respect an explicitly named reviewer. |
+| Ask the other assistant for one opinion | Use `BR ask claude "brief.md"` for Ask Claude in either host, including a separate Claude review inside Claude Code. If the user requests Codex alone, use `BR ask codex "brief.md"`. Respect the requested reviewer. |
 | Debate a proposal or reasoning | `BR discuss "brief.md"` sends two independent answers through one cross-review. |
 | Compare evidence from files or produce a claim table | `BR review "spec.pdf" "drawing.pdf" --checks "claims.txt"`. Supports PDF, PNG, JPEG, WebP, TXT, MD and CSV. Use absolute paths when files are outside the working directory. |
 

@@ -1,8 +1,10 @@
 # Claude + Codex Review
 
+For eight separate workflows, [install the Claude Code or Codex plugin](../README.md#install-the-plugins). This guide covers the standalone skill.
+
 Use one skill to ask the other reviewer for a second opinion or compare two independent reviews. Install it once per assistant. The portable folder contains the Brief Review engine and fictional examples. It does not need a running server or a second open chat.
 
-[Download the standalone skill](https://github.com/kamalyoussef84-droid/codex-claude-brief-review/releases/download/v0.3.0/claude-codex-review.zip) · [View the source](../skills/claude-codex-review) · [Privacy and data flow](../SECURITY.md)
+[Download the standalone skill](https://github.com/kamalyoussef84-droid/codex-claude-brief-review/releases/download/v0.5.0/claude-codex-review.zip) · [View the source](../skills/claude-codex-review) · [Privacy and data flow](../SECURITY.md)
 
 ## Install in a project
 
@@ -21,7 +23,7 @@ Restart both sessions. Ask for the offline text demo in each host. Use the perso
 **Codex** · If the built-in installer is available, paste this in a conversation.
 
 ```text
-Use $skill-installer to install https://github.com/kamalyoussef84-droid/codex-claude-brief-review/tree/v0.3.0/skills/claude-codex-review
+Use $skill-installer to install https://github.com/kamalyoussef84-droid/codex-claude-brief-review/tree/v0.5.0/skills/claude-codex-review
 ```
 
 **Claude Code or manual Codex installation** · Download the ZIP above and extract it. Copy the single folder named `claude-codex-review` into the appropriate directory. Keep the folder intact. If you installed a previous version under this name, back it up before replacing it.

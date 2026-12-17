@@ -2,7 +2,7 @@
 
 **Claude and Codex read each other’s replies automatically.** Give them a brief, PDFs, a scanned drawing or a CSV. Each answers independently. The local tool then sends both replies back to both reviewers so they can challenge assumptions and revise their answers. You can inspect the original evidence and every change.
 
-[**Try the interactive demo**](https://kamalyoussef84-droid.github.io/codex-claude-brief-review/) &nbsp; · &nbsp; [Watch the 26-second video](https://kamalyoussef84-droid.github.io/codex-claude-brief-review/#film) &nbsp; · &nbsp; [Install plugin](#install-the-codex-plugin) · [Choose a review](https://kamalyoussef84-droid.github.io/codex-claude-brief-review/choose.html) &nbsp; · &nbsp; [Skills.sh](https://skills.sh/kamalyoussef84-droid/codex-claude-brief-review/claude-codex-review) &nbsp; · &nbsp; [How replies travel](docs/how-it-works.md)
+[**Try the interactive demo**](https://kamalyoussef84-droid.github.io/codex-claude-brief-review/) &nbsp; · &nbsp; [Watch the 26-second video](https://kamalyoussef84-droid.github.io/codex-claude-brief-review/#film) &nbsp; · &nbsp; [Install plugins](#install-the-plugins) · [Choose a review](https://kamalyoussef84-droid.github.io/codex-claude-brief-review/choose.html) &nbsp; · &nbsp; [Skills.sh](https://skills.sh/kamalyoussef84-droid/codex-claude-brief-review/claude-codex-review) &nbsp; · &nbsp; [How replies travel](docs/how-it-works.md)
 
 [![Claude + Codex Review. Replay the automatic exchange on a fictional badge order.](docs/preview.png)](https://kamalyoussef84-droid.github.io/codex-claude-brief-review/)
 
@@ -27,7 +27,39 @@ One line in a [two-page comparison](examples/stand) can change an order. Both Co
 
 **Agreement and evidence are separate.** A quote can match the page and still miss the point. A box on an image shows where a reviewer looked. Verify the callout yourself.
 
-## Install the Codex plugin
+## Install the plugins
+
+Choose your local app. Both plugins ship the same eight workflows. [Download the installation bundle](https://github.com/kamalyoussef84-droid/codex-claude-brief-review/releases/download/v0.5.0/claude-codex-plugins-v0.5.0.zip) or install directly below.
+
+### Install the Claude Code plugin
+
+Open Claude Code and run these two lines separately.
+
+```text
+/plugin marketplace add kamalyoussef84-droid/codex-claude-brief-review
+/plugin install peer-review@kamal-review-tools
+```
+
+Start a fresh local session or use `/reload-plugins`. Type `/peer-review:` and select a workflow. The original standalone `/claude-codex-review` skill can stay installed. The plugin adds eight namespaced entries.
+
+| Claude Code menu | Purpose |
+| --- | --- |
+| `/peer-review:ask-claude` | Get a single independent answer from Claude |
+| `/peer-review:joint-review` | Compare independent answers and track corrections |
+| `/peer-review:ai-debate` | Challenge a decision against its strongest objection |
+| `/peer-review:document-review` | Check claims against pages, tables and source text |
+| `/peer-review:drawing-review` | Inspect dimensions, callouts and revision conflicts |
+| `/peer-review:evidence-report` | Build a claim-by-claim table with source links |
+| `/peer-review:second-opinion` | Check an existing answer for overlooked assumptions |
+| `/peer-review:brainstorm-together` | Generate alternatives and choose a small experiment |
+
+Try `/peer-review:drawing-review Run the offline drawing demo.` This uses fictional files and scripted reviewer replies. For mouse selection, open the [review picker](https://kamalyoussef84-droid.github.io/codex-claude-brief-review/choose.html), choose **Claude Code**, click a card and paste the request into your local session.
+
+For the ZIP installation, extract the bundle and add its inner `claude-codex-review` folder as a local marketplace with `/plugin marketplace add ./claude-codex-review` from the extraction directory. Then install the same plugin as above. Keep the hidden marketplace directories intact.
+
+**Ask Claude** requests a separate Claude review even inside Claude Code. **Joint Review** uses both signed-in CLIs. See [document setup](#document-setup) for the renderer and [data flow](SECURITY.md) before sharing files. These steps target local Claude Code sessions.
+
+### Install the Codex plugin
 
 [Open the review picker](https://kamalyoussef84-droid.github.io/codex-claude-brief-review/choose.html) · [Inspect the plugin](plugins/claude-codex-review) · [View the marketplace](.agents/plugins/marketplace.json)
 
@@ -53,7 +85,7 @@ Start a fresh local Codex chat. Choose a skill in the composer or click a card i
 
 **Before a live run** install Node.js 22+, sign in to each requested CLI and follow [document setup](#document-setup) for PDF or image work. Account charges may apply. With two reviewers, both providers receive the selected material and each other’s replies. For a local test ask for the scripted drawing demo. The plugin runs locally and includes no background services or automatic uploads.
 
-The marketplace is distributed through this repository. For Claude Code or a single general-purpose skill, use the standalone package below.
+The marketplace is distributed through this repository. For a single general-purpose skill, use the standalone package below.
 
 ## Install the skill
 
@@ -65,12 +97,12 @@ npx skills add https://github.com/kamalyoussef84-droid/codex-claude-brief-review
 
 This installs the skill in the project. Choose one installation method per host. The ZIP and pinned installer below are alternatives.
 
-[Download the skill ZIP](https://github.com/kamalyoussef84-droid/codex-claude-brief-review/releases/download/v0.3.0/claude-codex-review.zip) · [Inspect the skill](skills/claude-codex-review/SKILL.md) · [Installation and troubleshooting](docs/skill.md)
+[Download the skill ZIP](https://github.com/kamalyoussef84-droid/codex-claude-brief-review/releases/download/v0.5.0/claude-codex-review.zip) · [Inspect the skill](skills/claude-codex-review/SKILL.md) · [Installation and troubleshooting](docs/skill.md)
 
 **Codex** · Paste this request into Codex with the built-in skill installer available.
 
 ```text
-Use $skill-installer to install https://github.com/kamalyoussef84-droid/codex-claude-brief-review/tree/v0.3.0/skills/claude-codex-review
+Use $skill-installer to install https://github.com/kamalyoussef84-droid/codex-claude-brief-review/tree/v0.5.0/skills/claude-codex-review
 ```
 
 **Claude Code** · Extract the ZIP and copy the entire `claude-codex-review` folder into `~/.claude/skills/`. Keep `SKILL.md`, `agents/` and `scripts/` together.
