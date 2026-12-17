@@ -4,6 +4,16 @@ Use one skill to ask the other reviewer for a second opinion or compare two inde
 
 [Download the standalone skill](https://github.com/kamalyoussef84-droid/codex-claude-brief-review/releases/download/v0.3.0/claude-codex-review.zip) · [View the source](../skills/claude-codex-review) · [Privacy and data flow](../SECURITY.md)
 
+## Install in a project
+
+From a project folder with Node.js 22+ and npm, use the [Skills CLI](https://github.com/vercel-labs/skills) to install for both hosts.
+
+```sh
+npx skills add kamalyoussef84-droid/codex-claude-brief-review --skill claude-codex-review -a claude-code -a codex
+```
+
+Restart both sessions. Ask for the offline text demo in each host. Use the personal installation below instead if you want the skill across projects.
+
 ## Choose an installation
 
 **Codex** · If the built-in installer is available, paste this in a conversation.
