@@ -2,7 +2,7 @@
 
 **Claude and Codex read each other’s replies automatically.** Give them a brief, PDFs, a scanned drawing or a CSV. Each answers independently. The local tool then sends both replies back to both reviewers so they can challenge assumptions and revise their answers. You can inspect the original evidence and every change.
 
-[**Try the interactive demo**](https://kamalyoussef84-droid.github.io/codex-claude-brief-review/) &nbsp; · &nbsp; [Watch the 26-second video](https://kamalyoussef84-droid.github.io/codex-claude-brief-review/#film) &nbsp; · &nbsp; [Install](#install-the-skill) &nbsp; · &nbsp; [How replies travel](docs/how-it-works.md)
+[**Try the interactive demo**](https://kamalyoussef84-droid.github.io/codex-claude-brief-review/) &nbsp; · &nbsp; [Watch the 26-second video](https://kamalyoussef84-droid.github.io/codex-claude-brief-review/#film) &nbsp; · &nbsp; [Install](#install-the-skill) &nbsp; · &nbsp; [Skills.sh](https://skills.sh/kamalyoussef84-droid/codex-claude-brief-review/claude-codex-review) &nbsp; · &nbsp; [How replies travel](docs/how-it-works.md)
 
 [![Claude + Codex Review. Replay the automatic exchange on a fictional badge order.](docs/preview.png)](https://kamalyoussef84-droid.github.io/codex-claude-brief-review/)
 
@@ -32,7 +32,7 @@ One line in a [two-page comparison](examples/stand) can change an order. Both Co
 For Claude Code and Codex together, run this in your project folder with Node.js 22+ and npm. Inspect the [skill source](skills/claude-codex-review) and the [Skills CLI](https://github.com/vercel-labs/skills) first.
 
 ```sh
-npx skills add kamalyoussef84-droid/codex-claude-brief-review --skill claude-codex-review -a claude-code -a codex
+npx skills add https://github.com/kamalyoussef84-droid/codex-claude-brief-review/tree/main/skills/claude-codex-review -a claude-code -a codex
 ```
 
 This installs the skill in the project. Choose one installation method per host. The ZIP and pinned installer below are alternatives.
