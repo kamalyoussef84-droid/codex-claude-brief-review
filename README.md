@@ -2,7 +2,7 @@
 
 **Claude and Codex read each other’s replies automatically.** Give them a brief, PDFs, a scanned drawing or a CSV. Each answers independently. The local tool then sends both replies back to both reviewers so they can challenge assumptions and revise their answers. You can inspect the original evidence and every change.
 
-[**Try the interactive demo**](https://kamalyoussef84-droid.github.io/codex-claude-brief-review/) &nbsp; · &nbsp; [Watch the 26-second video](https://kamalyoussef84-droid.github.io/codex-claude-brief-review/#film) &nbsp; · &nbsp; [Install](#install-the-skill) &nbsp; · &nbsp; [Skills.sh](https://skills.sh/kamalyoussef84-droid/codex-claude-brief-review/claude-codex-review) &nbsp; · &nbsp; [How replies travel](docs/how-it-works.md)
+[**Try the interactive demo**](https://kamalyoussef84-droid.github.io/codex-claude-brief-review/) &nbsp; · &nbsp; [Watch the 26-second video](https://kamalyoussef84-droid.github.io/codex-claude-brief-review/#film) &nbsp; · &nbsp; [Install plugin](#install-the-codex-plugin) · [Choose a review](https://kamalyoussef84-droid.github.io/codex-claude-brief-review/choose.html) &nbsp; · &nbsp; [Skills.sh](https://skills.sh/kamalyoussef84-droid/codex-claude-brief-review/claude-codex-review) &nbsp; · &nbsp; [How replies travel](docs/how-it-works.md)
 
 [![Claude + Codex Review. Replay the automatic exchange on a fictional badge order.](docs/preview.png)](https://kamalyoussef84-droid.github.io/codex-claude-brief-review/)
 
@@ -26,6 +26,34 @@ One line in a [two-page comparison](examples/stand) can change an order. Both Co
 | Assembly is included | Unclear | Unclear | Open | No explicit term |
 
 **Agreement and evidence are separate.** A quote can match the page and still miss the point. A box on an image shows where a reviewer looked. Verify the callout yourself.
+
+## Install the Codex plugin
+
+[Open the review picker](https://kamalyoussef84-droid.github.io/codex-claude-brief-review/choose.html) · [Inspect the plugin](plugins/claude-codex-review) · [View the marketplace](.agents/plugins/marketplace.json)
+
+In Codex, add **kamalyoussef84-droid/codex-claude-brief-review** as a Git marketplace if your Plugins view offers that option. Select **Kamal Review Tools → Claude + Codex Review** and install. You can also install from a terminal with a recent Codex CLI.
+
+```sh
+codex plugin marketplace add kamalyoussef84-droid/codex-claude-brief-review
+codex plugin add claude-codex-review@kamal-review-tools
+```
+
+Start a fresh local Codex chat. Choose a skill in the composer or click a card in the [review picker](https://kamalyoussef84-droid.github.io/codex-claude-brief-review/choose.html) and paste the request. Attach the material you intend to share. The picker also works offline if you save [choose.html](docs/choose.html). Selecting a card copies text only.
+
+| Choose | What you get |
+| --- | --- |
+| **Ask Claude** | Get a single independent answer from Claude |
+| **Joint Review** | Compare independent answers and track corrections |
+| **AI Debate** | Challenge a decision against its strongest objection |
+| **Document Review** | Check claims against pages, tables and source text |
+| **Drawing Review** | Inspect dimensions, callouts and revision conflicts |
+| **Evidence Report** | Build a claim-by-claim table with source links |
+| **Second Opinion** | Check an existing answer for overlooked assumptions |
+| **Brainstorm Together** | Generate alternatives and choose a small experiment |
+
+**Before a live run** install Node.js 22+, sign in to each requested CLI and follow [document setup](#document-setup) for PDF or image work. Account charges may apply. With two reviewers, both providers receive the selected material and each other’s replies. For a local test ask for the scripted drawing demo. The plugin runs locally and includes no background services or automatic uploads.
+
+The marketplace is distributed through this repository. For Claude Code or a single general-purpose skill, use the standalone package below.
 
 ## Install the skill
 

@@ -1,0 +1,20 @@
+{
+  "name": "kamal-review-tools",
+  "interface": {
+    "displayName": "Kamal Review Tools"
+  },
+  "plugins": [
+    {
+      "name": "claude-codex-review",
+      "source": {
+        "source": "local",
+        "path": "./plugins/claude-codex-review"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

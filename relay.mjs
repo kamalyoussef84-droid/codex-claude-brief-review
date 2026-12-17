@@ -18,7 +18,7 @@ const help = `Brief Review | Codex CLI + Claude Code
   node relay.mjs demo
   node relay.mjs doctor
   node relay.mjs ask claude|codex FILE [--live]
-  node relay.mjs discuss FILE [--rounds 1..3] [--live]
+  node relay.mjs discuss FILE [--style debate|brainstorm] [--rounds 1..3] [--live]
 
   --timeout SECONDS  Per live call, 5..900 (default 180)
   --out DIR          Parent of a new local run directory (default runs/)
@@ -61,7 +61,7 @@ async function main() {
     return documents(process.argv.slice(2), root);
   }
   const {positionals:args,values:opts}=parseArgs({allowPositionals:true,options:{
-    live:{type:'boolean'}, rounds:{type:'string'},
+    live:{type:'boolean'}, style:{type:'string'}, rounds:{type:'string'},
     timeout:{type:'string'}, out:{type:'string'}, help:{type:'boolean',short:'h'}
   }});
   if (opts.help || !args.length) return console.log(help);
@@ -77,6 +77,10 @@ async function main() {
     return;
   }
   if(!['ask','discuss','demo'].includes(mode)) throw new Error('Unknown command. See --help.');
+  const style=opts.style;
+  if(style!==undefined && (mode!=='discuss' || !['debate','brainstorm'].includes(style)))
+    throw new Error('Use --style debate or --style brainstorm with discuss only.');
+  if(style) console.log('Discussion style: '+style);
   if(opts.rounds!==undefined && mode!=='discuss') throw new Error('--rounds applies only to discuss.');
   if(mode==='demo' && (args.length!==1 || opts.live || opts.timeout!==undefined))
     throw new Error('The offline demo uses its bundled example only.');
@@ -99,7 +103,7 @@ async function main() {
   const parent=opts.out?resolve(opts.out):join(root,'runs');
   await mkdir(parent,{recursive:true,mode:0o700});
   const dir=await mkdtemp(join(parent,mode+'-'+new Date().toISOString().replace(/\D/g,'').slice(0,14)+'-'));
-  const state={version:1,mode,target,rounds,expected,status:'paused',brief,entries:[]};
+  const state={version:1,mode,style,target,rounds,expected,status:'paused',brief,entries:[]};
   console.log('Output: '+dir);
   const control=new AbortController();
   const stop=()=>control.abort();

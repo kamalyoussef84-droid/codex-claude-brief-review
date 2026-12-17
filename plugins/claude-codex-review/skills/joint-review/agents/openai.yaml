@@ -1,0 +1,4 @@
+interface:
+  display_name: "Joint Review"
+  short_description: "Compare independent answers and track corrections"
+  default_prompt: "Use $joint-review. Have Claude and Codex review my selected brief independently, then exchange answers and identify corrections."

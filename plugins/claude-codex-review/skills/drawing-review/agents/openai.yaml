@@ -1,0 +1,4 @@
+interface:
+  display_name: "Drawing Review"
+  short_description: "Inspect dimensions, callouts and revision conflicts"
+  default_prompt: "Use $drawing-review. Have Claude and Codex cross-check the attached drawings against their labels, units and revisions."

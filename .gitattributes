@@ -5,3 +5,4 @@
 docs/drawing.html linguist-generated=true
 docs/operations.html linguist-generated=true
 skills/claude-codex-review/scripts/engine/** linguist-generated=true
+plugins/claude-codex-review/scripts/** linguist-generated=true

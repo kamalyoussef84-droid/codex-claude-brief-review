@@ -1,0 +1,4 @@
+interface:
+  display_name: "Second Opinion"
+  short_description: "Check an existing answer for overlooked assumptions"
+  default_prompt: "Use $second-opinion. Ask Claude for a second opinion on the selected answer, then check its reasoning against the supplied evidence."

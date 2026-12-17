@@ -1,0 +1,4 @@
+interface:
+  display_name: "Evidence Report"
+  short_description: "Build a claim-by-claim table with source links"
+  default_prompt: "Use $evidence-report. Have Claude and Codex test the selected claims against my files and deliver an evidence table with HTML and CSV reports."

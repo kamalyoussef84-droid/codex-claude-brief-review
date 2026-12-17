@@ -1,0 +1,50 @@
+[
+  {
+    "name": "ask-claude",
+    "title": "Ask Claude",
+    "description": "Get a single independent answer from Claude",
+    "request": "Ask Claude to review my selected question and explain what I should check."
+  },
+  {
+    "name": "joint-review",
+    "title": "Joint Review",
+    "description": "Compare independent answers and track corrections",
+    "request": "Have Claude and Codex review my selected brief independently, then exchange answers and identify corrections."
+  },
+  {
+    "name": "ai-debate",
+    "title": "AI Debate",
+    "description": "Challenge a decision against its strongest objection",
+    "request": "Have Claude and Codex challenge my proposal and compare objections, revisions and decision criteria."
+  },
+  {
+    "name": "document-review",
+    "title": "Document Review",
+    "description": "Check claims against pages, tables and source text",
+    "request": "Have Claude and Codex verify the attached documents and cite the source for each finding."
+  },
+  {
+    "name": "drawing-review",
+    "title": "Drawing Review",
+    "description": "Inspect dimensions, callouts and revision conflicts",
+    "request": "Have Claude and Codex cross-check the attached drawings against their labels, units and revisions."
+  },
+  {
+    "name": "evidence-report",
+    "title": "Evidence Report",
+    "description": "Build a claim-by-claim table with source links",
+    "request": "Have Claude and Codex test the selected claims against my files and deliver an evidence table with HTML and CSV reports."
+  },
+  {
+    "name": "second-opinion",
+    "title": "Second Opinion",
+    "description": "Check an existing answer for overlooked assumptions",
+    "request": "Ask Claude for a second opinion on the selected answer, then check its reasoning against the supplied evidence."
+  },
+  {
+    "name": "brainstorm-together",
+    "title": "Brainstorm Together",
+    "description": "Generate alternatives and choose a small experiment",
+    "request": "Have Claude and Codex brainstorm alternatives for my goal and compare practical ways to test them."
+  }
+]

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Brainstorm Together"
+  short_description: "Generate alternatives and choose a small experiment"
+  default_prompt: "Use $brainstorm-together. Have Claude and Codex brainstorm alternatives for my goal and compare practical ways to test them."
