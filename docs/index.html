@@ -77,7 +77,7 @@ footer{justify-content:space-between;flex-wrap:wrap;padding:25px 0}
 <a class="brand" href="./"><img src="mark.svg" width="36" height="34" alt="">Claude + Codex Review</a>
 <div class="actions"><a class="wide" href="#examples">Examples</a><a class="wide" href="#install">Install</a><a class="btn outline" href="https://github.com/kamalyoussef84-droid/codex-claude-brief-review">GitHub ↗</a></div>
 </nav>
-<main class="wrap hero">
+<div class="wrap hero">
 <div><div class="label green">Claude Code &nbsp; + &nbsp; Codex CLI</div>
 <h1>Let them check<br><em>each other.</em></h1>
 <p class="lead muted">Give both reviewers the same files. The tool automatically passes each answer to the other reviewer, then shows you what changed and why.</p>
@@ -96,7 +96,7 @@ footer{justify-content:space-between;flex-wrap:wrap;padding:25px 0}
 </div>
 <div class="bottom"><a href="https://github.com/kamalyoussef84-droid/codex-claude-brief-review/blob/main/docs/live-review.md">Read all four replies ↗</a><button class="btn" id="next">See the exchange →</button></div>
 <noscript><a href="https://github.com/kamalyoussef84-droid/codex-claude-brief-review/blob/main/docs/live-review.md">Read the transcript on GitHub</a></noscript>
-</div></main></div>
+</div></div></div>
 <section class="wrap calc" id="math">
 <div><div class="label">Check the numbers &nbsp; / &nbsp; 01</div><h2>How many are left?</h2><p>The printer sells packs of 25. Allow a 5% reserve, rounded up. Move the headcount to see when a seventh pack becomes necessary.</p><p class="note">This calculator runs in your browser. It makes no AI calls.</p></div>
 <div><div class="row"><label for="people">People attending</label><output for="people" id="count">144</output></div>
@@ -113,10 +113,10 @@ footer{justify-content:space-between;flex-wrap:wrap;padding:25px 0}
 <div><div class="label green">26 seconds &nbsp; / &nbsp; 03</div><h2>Follow the handoff.</h2><p class="muted">Each reviewer finishes its independent answer first. Then the local tool sends the original brief and both replies to each CLI. You can inspect both rounds side by side.</p><p style="margin-top:20px"><a href="https://github.com/kamalyoussef84-droid/codex-claude-brief-review/blob/main/docs/how-it-works.md">See how the exchange works ↗</a></p></div></section>
 <section id="install" class="wrap" style="border-top:1px solid #ffffff30">
 <div class="label green">Install &nbsp; / &nbsp; 04</div><h2>Try it in your own project.</h2><p class="muted">Run in your project folder with Node.js 22+ and npm. Review the <a href="https://github.com/kamalyoussef84-droid/codex-claude-brief-review/tree/main/skills/claude-codex-review">skill source</a> before installing.</p>
-<div class="command"><pre id="cmd">npx skills add kamalyoussef84-droid/codex-claude-brief-review --skill claude-codex-review -a claude-code -a codex</pre><button class="btn" id="copy">Copy command</button></div>
+<div class="command"><pre id="cmd" style="min-width:0">npx skills add https://github.com/kamalyoussef84-droid/codex-claude-brief-review/tree/main/skills/claude-codex-review -a claude-code -a codex</pre><button class="btn" id="copy">Copy command</button></div>
 <p class="muted">Start a fresh session. In Claude Code use <code>/claude-codex-review</code>. In Codex use <code>$claude-codex-review</code>. Ask for the offline text demo first.</p>
 <p class="muted" style="margin:14px 0 24px">Documents need <a href="https://github.com/kamalyoussef84-droid/codex-claude-brief-review/blob/main/docs/skill.md#enable-pdfs-and-images">two Python packages</a>. Live cross-reviews send selected material and answers to both providers through your CLI accounts and may incur charges. <a href="https://github.com/kamalyoussef84-droid/codex-claude-brief-review/blob/main/SECURITY.md">Review data sharing</a>.</p>
-<div class="actions"><a class="btn" href="https://github.com/kamalyoussef84-droid/codex-claude-brief-review">☆ Star on GitHub</a><a href="https://github.com/kamalyoussef84-droid/codex-claude-brief-review/issues">Share feedback ↗</a></div>
+<div class="actions"><a class="btn" href="https://github.com/kamalyoussef84-droid/codex-claude-brief-review">☆ Star on GitHub</a><a href="https://github.com/kamalyoussef84-droid/codex-claude-brief-review/issues">Share feedback ↗</a><a href="https://skills.sh/kamalyoussef84-droid/codex-claude-brief-review/claude-codex-review">View on Skills.sh ↗</a></div>
 </section></div>
 <footer class="wrap"><span>Independent project. Unaffiliated with Anthropic or OpenAI.</span><a href="https://github.com/kamalyoussef84-droid/codex-claude-brief-review">View source ↗</a></footer>
 <template id="handoff"><h3>Both replies travel automatically.</h3>
