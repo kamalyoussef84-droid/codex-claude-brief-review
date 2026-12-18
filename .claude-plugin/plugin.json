@@ -1,7 +1,7 @@
 {
-  "name": "peer-review",
-  "version": "0.5.0",
-  "description": "Eight review workflows for Claude Code and Codex with automatic reply exchange and source checks.",
+  "name": "review-exchange",
+  "version": "0.5.1",
+  "description": "Compare Claude and Codex answers, check sources and trace corrections across eight review workflows. Joint reviews require an existing Codex integration or CLI.",
   "author": {
     "name": "Kamal Youssef"
   },

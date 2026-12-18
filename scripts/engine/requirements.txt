@@ -1,3 +1,0 @@
-# Only for the document workflow. The text CLI needs Node alone.
-pypdfium2==5.13.0
-Pillow==13.0.0

@@ -1,19 +1,9 @@
-# Peer Review
+# Review Exchange
 
-Use Claude Code and Codex to check a decision against its source. Both reviewers answer independently. The local launcher automatically passes the replies to both reviewers for a second look. Inspect the changes in an HTML report.
+Eight Claude workflows for checking claims, decisions and documents. Choose Joint Review, Second Opinion, Ask Claude, AI Debate, Brainstorm Together, Document Review, Drawing Review or Evidence Report.
 
-Choose Joint Review, Second Opinion, Ask Claude, AI Debate, Brainstorm Together, Document Review, Drawing Review or Evidence Report. Type `/peer-review:` in Claude Code to see the eight workflows. Try “Run the offline drawing demo” before sharing real material.
+Try asking for the offline badge example. For a live joint review, select the material and authorize Claude and Codex to compare it. Claude passes both replies into the second round. Live calls may incur provider charges. Verify citations and calculations yourself.
 
-Requires Node.js 22+. Document workflows also need Python with the packages in scripts/engine/requirements.txt. Live reviews require the selected CLI accounts and may incur provider charges. Review the local preview first. A live joint review shares selected inputs and reviewer responses with both providers.
+This community directory edition contains instructions only. It uses Claude's document tools and produces Markdown. Joint reviews require a working Codex integration or CLI with permission to use it. The separate [full desktop edition](https://github.com/kamalyoussef84-droid/codex-claude-brief-review) includes a local rendering engine, HTML and CSV exports and runnable examples.
 
-[Setup and examples](https://github.com/kamalyoussef84-droid/codex-claude-brief-review#install-the-plugins) · [Run guide](GUIDE.md) · [MIT license](LICENSE)
-
-This distribution branch contains the Claude Code plugin from main at 308d775, including the same eight skill files and engine. Codex-specific interface files are available on main.
-
-Install from the public marketplace in Claude Code.
-
-```text
-/plugin install peer-review --marketplace kamalyoussef84-droid/codex-claude-brief-review
-```
-
-The directory build bundles the Node.js engine with esbuild 0.25.12 and uses a monochrome copy of the fictional drawing.
+MIT license. Independent project by Kamal Youssef.
