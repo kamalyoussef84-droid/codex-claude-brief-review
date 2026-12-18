@@ -9,3 +9,11 @@ Requires Node.js 22+. Document workflows also need Python with the packages in s
 [Setup and examples](https://github.com/kamalyoussef84-droid/codex-claude-brief-review#install-the-plugins) · [Run guide](GUIDE.md) · [MIT license](LICENSE)
 
 This distribution branch contains the Claude Code plugin from main at 308d775, including the same eight skill files and engine. Codex-specific interface files are available on main.
+
+Install from the public marketplace in Claude Code.
+
+```text
+/plugin install peer-review --marketplace kamalyoussef84-droid/codex-claude-brief-review
+```
+
+The directory build bundles the Node.js engine with esbuild 0.25.12 and uses a monochrome copy of the fictional drawing.
