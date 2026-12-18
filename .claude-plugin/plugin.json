@@ -1,6 +1,6 @@
 {
   "name": "review-exchange",
-  "version": "0.5.1",
+  "version": "0.5.2",
   "description": "Review decisions, PDFs and drawings in Claude. Compare supplied Codex answers, challenge assumptions and trace corrections to sources across eight workflows.",
   "author": {
     "name": "Kamal Youssef"
