@@ -1,10 +1,14 @@
 # Claude + Codex Review
 
-**Claude and Codex read each other’s replies automatically.** Give them a brief, PDFs, a scanned drawing or a CSV. Each answers independently. The local tool then sends both replies back to both reviewers so they can challenge assumptions and revise their answers. You can inspect the original evidence and every change.
+**Two independent answers. One automatic exchange.** Give Claude and Codex the same PDF, drawing, CSV or brief. The desktop tool sends both first answers back to both reviewers, then shows what changed and why.
 
-[**Try the interactive demo**](https://kamalyoussef84-droid.github.io/codex-claude-brief-review/) &nbsp; · &nbsp; [Watch the 26-second video](https://kamalyoussef84-droid.github.io/codex-claude-brief-review/#film) &nbsp; · &nbsp; [Install plugins](#install-the-plugins) · [Choose a review](https://kamalyoussef84-droid.github.io/codex-claude-brief-review/choose.html) &nbsp; · &nbsp; [Skills.sh](https://skills.sh/kamalyoussef84-droid/codex-claude-brief-review/claude-codex-review) &nbsp; · &nbsp; [How replies travel](docs/how-it-works.md)
+[**Try the browser demo**](https://kamalyoussef84-droid.github.io/codex-claude-brief-review/#demo) · [**Watch the 20-second replay**](https://kamalyoussef84-droid.github.io/codex-claude-brief-review/#film) · [Install the plugins](#install-the-plugins) · [Read the original replies](docs/live-review.md)
 
-[![Claude + Codex Review. Replay the automatic exchange on a fictional badge order.](docs/preview.png)](https://kamalyoussef84-droid.github.io/codex-claude-brief-review/)
+[![Claude and Codex both chose 175 badges. Watch the 20-second replay to see which calculation was wrong.](docs/cross-review.png)](https://kamalyoussef84-droid.github.io/codex-claude-brief-review/#film)
+
+**Try it without an account.** The browser demo replays a recorded review. Change the headcount to check the arithmetic. Live reviews use your own CLI accounts and can incur charges. [See what gets shared](SECURITY.md).
+
+[Choose one of eight workflows](https://kamalyoussef84-droid.github.io/codex-claude-brief-review/choose.html) · [How replies travel](docs/how-it-works.md) · [Skills.sh](https://skills.sh/kamalyoussef84-droid/codex-claude-brief-review/claude-codex-review)
 
 [![Offline checks](https://github.com/kamalyoussef84-droid/codex-claude-brief-review/actions/workflows/test.yml/badge.svg)](https://github.com/kamalyoussef84-droid/codex-claude-brief-review/actions/workflows/test.yml) [![License MIT](https://img.shields.io/badge/license-MIT-3b8754)](LICENSE) [![Release](https://img.shields.io/github/v/release/kamalyoussef84-droid/codex-claude-brief-review)](https://github.com/kamalyoussef84-droid/codex-claude-brief-review/releases/latest)
 
@@ -29,7 +33,9 @@ One line in a [two-page comparison](examples/stand) can change an order. Both Co
 
 ## Install the plugins
 
-Choose your local app. Both plugins ship the same eight workflows. [Download the installation bundle](https://github.com/kamalyoussef84-droid/codex-claude-brief-review/releases/download/v0.5.0/claude-codex-plugins-v0.5.0.zip) or install directly below.
+**Desktop edition** · Choose your local app. Both plugins ship the same eight workflows. [Download the installation bundle](https://github.com/kamalyoussef84-droid/codex-claude-brief-review/releases/download/v0.5.0/claude-codex-plugins-v0.5.0.zip) or install directly below.
+
+The separate [Review Exchange directory source](https://github.com/kamalyoussef84-droid/codex-claude-brief-review/tree/claude-directory) provides the eight workflows as instructions inside Claude. Automatic exchange with Codex and HTML/CSV exports require the desktop edition below.
 
 ### Install the Claude Code plugin
 

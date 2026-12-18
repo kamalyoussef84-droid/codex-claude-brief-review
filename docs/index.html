@@ -81,7 +81,7 @@ footer{justify-content:space-between;flex-wrap:wrap;padding:25px 0}
 <div><div class="label green">Claude Code &nbsp; + &nbsp; Codex CLI</div>
 <h1>Let them check<br><em>each other.</em></h1>
 <p class="lead muted">Give both reviewers the same files. The tool automatically passes each answer to the other reviewer, then shows you what changed and why.</p>
-<div class="actions"><a class="btn" href="#install">Install the skill ↓</a><a class="watch" href="#film">▷ Watch 26 seconds</a></div>
+<div class="actions"><a class="btn" href="#install">Install the skill ↓</a><a class="watch" href="#film">▷ Watch 20 seconds</a></div>
 </div>
 <div id="demo" class="console">
 <div class="row label muted"><span><i class="signal"></i>Recorded exchange</span><span>Fictional order</span></div>
@@ -109,8 +109,8 @@ footer{justify-content:space-between;flex-wrap:wrap;padding:25px 0}
 <div class="resources"><a href="drawing.html"><span class="label" style="color:var(--peach)">Drawing + PDF &nbsp; ↗</span><h3>14 mm or 16 mm?</h3><p class="muted">Open Q2 and zoom in on the scanned detail. Compare it with the written requirement.</p></a>
 <a href="operations.html"><span class="label" style="color:var(--blue)">Policy + CSV &nbsp; ↗</span><h3>Who pays for shipping?</h3><p class="muted">Check order A17 against the June policy. Follow each claim back to the order row.</p></a></div>
 <p class="note">Both reports contain recorded reviews of fictional files. No sign-in or upload required.</p></section>
-<div class="dark"><section class="wrap video" id="film"><video src="replay.mp4" aria-label="Silent captioned replay of the badge review" controls playsinline preload="none" poster="preview.png"></video>
-<div><div class="label green">26 seconds &nbsp; / &nbsp; 03</div><h2>Follow the handoff.</h2><p class="muted">Each reviewer finishes its independent answer first. Then the local tool sends the original brief and both replies to each CLI. You can inspect both rounds side by side.</p><p style="margin-top:20px"><a href="https://github.com/kamalyoussef84-droid/codex-claude-brief-review/blob/main/docs/how-it-works.md">See how the exchange works ↗</a></p></div></section>
+<div class="dark"><section class="wrap video" id="film"><video src="cross-review.mp4" aria-label="Silent captioned replay of the badge review" controls playsinline preload="none" poster="cross-review.png"></video>
+<div><div class="label green">20 seconds &nbsp; / &nbsp; 03</div><h2>Follow the handoff.</h2><p class="muted">Each reviewer finishes its independent answer first. Then the local tool sends the original brief and both replies to each CLI. You can inspect both rounds side by side.</p><p style="margin-top:20px"><a href="https://github.com/kamalyoussef84-droid/codex-claude-brief-review/blob/main/docs/how-it-works.md">See how the exchange works ↗</a></p></div></section>
 <section id="install" class="wrap" style="border-top:1px solid #ffffff30">
 <div class="label green">Install &nbsp; / &nbsp; 04</div><h2>Try it in your own project.</h2><p class="muted">Run in your project folder with Node.js 22+ and npm. Review the <a href="https://github.com/kamalyoussef84-droid/codex-claude-brief-review/tree/main/skills/claude-codex-review">skill source</a> before installing.</p>
 <p><a href="choose.html">Explore all eight workflows</a> · <a href="https://github.com/kamalyoussef84-droid/codex-claude-brief-review#install-the-plugins">Install for Claude Code or Codex</a></p><div class="command"><pre id="cmd" style="min-width:0">npx skills add https://github.com/kamalyoussef84-droid/codex-claude-brief-review/tree/main/skills/claude-codex-review -a claude-code -a codex</pre><button class="btn" id="copy">Copy command</button></div>
