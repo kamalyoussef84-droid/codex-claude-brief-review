@@ -1,7 +1,7 @@
 {
   "name": "review-exchange",
   "version": "0.5.1",
-  "description": "Compare Claude and Codex answers, check sources and trace corrections across eight review workflows. Joint reviews require an existing Codex integration or CLI.",
+  "description": "Review decisions, PDFs and drawings in Claude. Compare supplied Codex answers, challenge assumptions and trace corrections to sources across eight workflows.",
   "author": {
     "name": "Kamal Youssef"
   },
@@ -14,5 +14,8 @@
     "pdf",
     "drawings",
     "codex"
-  ]
+  ],
+  "privacyPolicyUrl": "https://github.com/kamalyoussef84-droid/codex-claude-brief-review/blob/claude-directory/PRIVACY.md",
+  "supportUrl": "https://github.com/kamalyoussef84-droid/codex-claude-brief-review/issues",
+  "documentationUrl": "https://github.com/kamalyoussef84-droid/codex-claude-brief-review/blob/claude-directory/README.md"
 }
