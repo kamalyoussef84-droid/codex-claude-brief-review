@@ -1,10 +1,14 @@
 # Claude + Codex Review
 
-For Claude chat or Cowork, [install the advisory council](../README.md#install-the-plugins). This guide covers the separate standalone CLI skill. Choose one installation per host.
+**Claude Desktop or Cowork** — [Download the one-skill council ZIP](https://github.com/kamalyoussef84-droid/codex-claude-brief-review/releases/latest/download/Claude-Codex-Council.zip) and [follow the installation guide](../README.md#install-the-plugins). If upgrading from 0.6.0, replace both the plugin and any installed desktop extension. [دليل التحديث بالعربي](https://kamalyoussef84-droid.github.io/codex-claude-brief-review/start-ar.html)
+
+## Standalone skill for Claude Code and Codex
+
+Choose a single installation method per host. If you already use the marketplace plugin, update it there and skip this standalone installation.
 
 Use one skill to ask the other reviewer for a second opinion or compare two independent reviews. Install it once per assistant. The portable folder contains the Brief Review engine and fictional examples. It does not need a running server or a second open chat.
 
-[Download the standalone skill](https://github.com/kamalyoussef84-droid/codex-claude-brief-review/releases/download/v0.5.0/claude-codex-review.zip) · [View the source](../skills/claude-codex-review) · [Privacy and data flow](../SECURITY.md)
+[View the current standalone skill](../skills/claude-codex-review) · [Privacy and data flow](../SECURITY.md)
 
 ## Install in a project
 
@@ -23,10 +27,10 @@ Restart both sessions. Ask for the offline text demo in each host. Use the perso
 **Codex** · If the built-in installer is available, paste this in a conversation.
 
 ```text
-Use $skill-installer to install https://github.com/kamalyoussef84-droid/codex-claude-brief-review/tree/v0.5.0/skills/claude-codex-review
+Use $skill-installer to install https://github.com/kamalyoussef84-droid/codex-claude-brief-review/tree/main/skills/claude-codex-review
 ```
 
-**Claude Code or manual Codex installation** · Download the ZIP above and extract it. Copy the single folder named `claude-codex-review` into the appropriate directory. Keep the folder intact. If you installed a previous version under this name, back it up before replacing it.
+**Claude Code or manual Codex installation** · Download the [repository source](https://github.com/kamalyoussef84-droid/codex-claude-brief-review/archive/refs/heads/main.zip) and extract it. From the extracted project, copy only the folder `skills/claude-codex-review` into the appropriate directory. Keep the folder intact. If you installed a previous version under this name, back it up before replacing it.
 
 | Host | Personal skill location | First prompt |
 |---|---|---|
