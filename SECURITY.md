@@ -12,6 +12,12 @@ Review the file yourself. Use only material you are authorized to share with the
 - Live `ask` sends the brief and a review instruction to one CLI. Live `discuss` sends the brief to both. In later passes, each receives the original brief plus both reviews from the preceding pass. This moves generated content across providers.
 - Live calls use the installed CLIs and their configured authentication. They can consume paid usage. Service-side retention, billing, managed policies and authentication depend on the providers and account settings.
 
+## Advisory council in Claude
+
+The plugin includes a local MCP server exposing one text tool, `consult_codex`. A preview locates the CLI without contacting Codex. For a requested joint consultation the initial call sends a limited brief. The exchange call adds both initial answers. Each live call consumes Codex usage. Claude sees the returned text. Keep private material out of the brief and check tool arguments before sharing. The authorization flag records the caller's intent and cannot enforce human consent by itself.
+
+The optional desktop extension uses the same code. The server accepts no file paths, arbitrary CLI options or shell commands. It uses the Codex adapter below and temporary files for the reply. The connector keeps no transcript of its own. The conversation and provider records are subject to your account settings. If an alternative connector is enabled, review that connector's permissions and data flow separately.
+
 ## Local execution
 
 The process launches each CLI without a shell in a new temporary directory. Prompts go through standard input. Codex receives paths to generated PNG views. Claude receives encoded PNG bytes in a structured input message. The application does not attach the original PDFs, follow chat threads, scan a repository or execute returned commands. The CLIs inherit the process environment. Use a separate, minimal environment for sensitive work.

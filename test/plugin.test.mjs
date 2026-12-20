@@ -1,4 +1,5 @@
 import test from 'node:test';
+import {runInNewContext} from 'node:vm';
 import assert from 'node:assert/strict';
 import {readFileSync, readdirSync} from 'node:fs';
 import {spawnSync} from 'node:child_process';
@@ -11,24 +12,30 @@ const read=path=>readFileSync(join(root,path),'utf8');
 const entry=JSON.parse(read('.agents/plugins/marketplace.json')).plugins[0];
 const plugin=entry.source.path;
 const manifest=JSON.parse(read(join(plugin,'.codex-plugin/plugin.json')));
-const choices=JSON.parse(read(join(plugin,'menu.json')));
 
-test('marketplace, picker and bundled skills describe the same eight actions',()=>{
+test('both marketplaces install one council and its supporting files',()=>{
+  const claude=JSON.parse(read('.claude-plugin/marketplace.json'));
+  assert.equal(claude.plugins.length,1);
+  const source=claude.plugins[0];
+  assert.equal(source.source,plugin);
+  const config=JSON.parse(read(join(plugin,'.claude-plugin/plugin.json')));
+  assert.equal(config.version,manifest.version);
+  assert.equal(config.name,source.name);
   assert.equal(entry.name,manifest.name);
   assert.equal(manifest.version,JSON.parse(read('package.json')).version);
   const skills=join(plugin,manifest.skills);
-  assert.equal(choices.length,8);
-  assert.deepEqual(readdirSync(join(root,skills)).sort(), choices.map(c=>c.name).sort());
-  const html=read('docs/choose.html');
-  assert.deepEqual(JSON.parse(html.split('const choices=')[1].split('const icons=')[0]),choices);
-  for(const {name,title} of choices){
-    const dir=join(skills,name);
-    assert.equal(read(join(dir,'SKILL.md')).split(/\r?\n/)[1],'name: '+name);
-    const ui=read(join(dir,'agents/openai.yaml'));
-    assert.ok(ui.includes('"'+title+'"') && ui.includes('$'+name));
-    assert.ok(read(join(dir,'../../GUIDE.md')).includes('--live'));
-  }
+  assert.deepEqual(readdirSync(join(root,skills)), ['joint-review']);
+  const files=readdirSync(join(root,plugin),{recursive:true}).map(path=>path.replaceAll('\\','/'));
+  assert.deepEqual(files.filter(p=>p.endsWith('SKILL.md') || /^commands\//.test(p)), ['skills/joint-review/SKILL.md']);
+  assert.equal(read(join(skills,'joint-review/SKILL.md')).split(/\r?\n/)[1],'name: joint-review');
+  assert.ok(read(join(skills,'joint-review/agents/openai.yaml')).includes('$joint-review'));
+  assert.ok(read(join(plugin,'GUIDE.md')).includes('--live'));
+  const cmd='/'+config.name+':joint-review';
+  for(const page of ['README.md','docs/choose.html'])assert.ok(read(page).includes(cmd));
   for(const key of ['logo','composerIcon'])assert.ok(read(join(plugin,manifest.interface[key])).includes('<svg'));
+  const icon=readFileSync(join(root,plugin,'.claude-plugin/icon.png'));
+  assert.equal(icon.readUInt32BE(16),icon.readUInt32BE(20));
+  assert.ok(icon.readUInt32BE(16)>=512 && icon.length<2e6);
 });
 
 test('the plugin ships the same portable engine as the standalone skill',()=>{
@@ -68,21 +75,17 @@ test('debate and brainstorming have distinct goals and exchange the first pair',
   assert.equal(goals.size,2);
 });
 
-test('Claude Code discovers all eight skills from the same marketplace source as Codex',()=>{
-  const market=JSON.parse(read('.claude-plugin/marketplace.json'));
-  assert.equal(market.plugins.length,1);
-  const source=market.plugins[0];
-  assert.equal(source.source,plugin);
-  const config=JSON.parse(read(join(plugin,'.claude-plugin/plugin.json')));
-  assert.equal(config.version,manifest.version);
-  assert.equal(config.name,source.name);
-  const icon=readFileSync(join(root,plugin,'.claude-plugin/icon.png'));
-  assert.equal(icon.readUInt32BE(16),icon.readUInt32BE(20));
-  assert.ok(icon.readUInt32BE(16)>=512 && icon.length<2e6);
-  const picker=read('docs/choose.html');
-  assert.ok(picker.includes('/'+config.name+':'));
-  for(const choice of choices){
-    assert.ok(read('README.md').includes('/'+config.name+':'+choice.name));
-    assert.ok(read(join(plugin,'skills',choice.name,'SKILL.md')).includes('${CLAUDE_PLUGIN_ROOT}/GUIDE.md'));
-  }
+test('the former picker copies one council question without calling a provider',async()=>{
+  const html=read('docs/choose.html');
+  const question=html.match(/<p id="question">([^<]+)<\/p>/)[1];
+  const controls={'#question':{textContent:question},'#copy':{},'#status':{}};
+  let copied;
+  runInNewContext(html.split('<script>')[1].split('</script>')[0],{
+    document:{querySelector:key=>controls[key]},
+    navigator:{clipboard:{writeText:async value=>{copied=value;}}}
+  });
+  assert.equal(copied,undefined);
+  await controls['#copy'].onclick();
+  assert.equal(copied,question);
+  assert.match(copied,/Claude and Codex/);
 });

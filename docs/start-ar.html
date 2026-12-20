@@ -1,0 +1,16 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مجلس Claude وCodex الاستشاري</title><style>
+*{box-sizing:border-box}body{margin:0;background:#f4f6f3;color:#17343b;font:18px/1.8 Tahoma,Arial,sans-serif}main{margin:24px auto;max-width:800px;padding:clamp(20px,5vw,50px);background:white;border-radius:20px}h1{line-height:1.45;margin:8px 0;font-size:1.8em}h2{font-size:1.22em;color:#0d6259;margin:1.2em 0 .1em}p{margin:6px 0}small{font:600 .83em Arial;color:#0e645a}li{padding:3px}code,bdi{direction:ltr;unicode-bidi:isolate;overflow-wrap:anywhere}code{font-size:.91em;background:#e5f3eb;padding:.1em .3em}a{color:#005a66}blockquote{background:#12383f;color:white;margin:16px 0;padding:18px 24px;border-radius:14px}footer{font-size:.87em;border-top:1px solid #e0e7e3;margin-top:20px;padding-top:16px}@media print{main{margin:0;padding:0}body{font-size:14px}blockquote{color:inherit;border:1px solid}}
+</style></head><body><main><small dir="ltr">CLAUDE + CODEX ADVISORY COUNCIL &nbsp; / &nbsp; 0.6.0</small>
+<h1>مجلس Claude وCodex الاستشاري</h1>
+<p>مهارة واحدة اسمها <code>joint-review</code>. كل طرف يقدّم رأيه، وبعد جولة مراجعة يوضح Claude التوصية وأسبابها وأي خلاف باقي.</p>
+<h2>تثبيت المجلس من ملف واحد</h2>
+<ol><li>اتأكد إن <bdi>Codex CLI</bdi> متثبت على الكمبيوتر ومسجّل دخول بحسابك. افتح تطبيق <bdi>Claude Desktop</bdi>.</li>
+<li>من <a href="https://claude.ai/plugins">Plugins</a> اختار <bdi>Add → Upload plugin</bdi> وارفع <a href="https://github.com/kamalyoussef84-droid/codex-claude-brief-review/releases/latest/download/Claude-Codex-Council.zip"><bdi>Claude-Codex-Council.zip</bdi></a> زي ما هو. افتح صفحة البلجن واتأكد إن تحت <bdi>Skills</bdi> فيه <bdi>joint-review</bdi> بس. لو عندك نسخة قديمة من نفس البلجن عطّل القديمة لتجنب التكرار.</li>
+<li>لو المجلس قال إن أداة <code>consult_codex</code> مش متاحة، فك ضغط نفس الملف. في تطبيق Claude افتح <bdi>Settings → Desktop app → Extensions → Manage → Advanced settings → Install extension</bdi> واختار <code>desktop/Codex-Connector.mcpb</code> من الملفات اللي فكّيت ضغطها. راجع تنبيه الصلاحيات قبل التثبيت. ده موصل محلي من غير أي مهارات إضافية. افتح شات جديد بعد ما يظهر <bdi>Enabled</bdi>.</li></ol>
+<h2>جرّب المجلس</h2>
+<p>اكتب <code>/joint-review</code> واختار المهارة من القائمة، وبعدها اكتب سؤالك.</p>
+<blockquote>اعقد مجلس استشاري بين Claude وCodex. عندي ٥٢ ضيف وعايز ٦ كراسي احتياطي. هل ٧ ترابيزات كل واحدة ٨ كراسي تكفي؟ شارك السؤال ده والرأيين بس مع Codex لجولة واحدة.</blockquote>
+<p>المطلوب ٥٨ والمتاح ٥٦. افتح <bdi>Used Advisory Council</bdi> للتأكد من وصول رد Codex الأول وردّه بعد مراجعة الرأيين. لو طلب التطبيق موافقة، راجع النص قبل اختيار <bdi>Allow once</bdi>. لو الاتصال مش متاح، المجلس غير مكتمل.</p>
+<footer>الموصل برنامج محلي بيشتغل بصلاحيات المستخدم. لو أداة المجلس متصلة بالفعل ما تثبتش الموصل مرة تانية. ثبّته من مصدر موثوق فقط. الطلبات الحية بتشارك نص السؤال والرأيين مع Codex وبتستهلك من حصة حسابك. ما تبعتش كلمات سر أو بيانات خاصة. التجربة دي على تطبيق الكمبيوتر. <a href="https://claude.com/docs/plugins/platform-support">دعم Claude حسب الواجهة</a> · <a href="https://claude.com/docs/connectors/custom/add-unlisted">دليل الموصلات المحلية</a>.</footer>
+</main></body></html>

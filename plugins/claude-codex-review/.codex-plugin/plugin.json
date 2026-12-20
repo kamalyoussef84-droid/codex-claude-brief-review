@@ -1,14 +1,14 @@
 {
   "name": "claude-codex-review",
-  "version": "0.5.0",
-  "description": "Eight review workflows for Claude Code and Codex with automatic reply exchange and source checks.",
+  "version": "0.6.0",
+  "description": "One advisory council for Claude and Codex. Compare independent views, check disagreements and get a recommendation. Live exchange requires a Codex connection.",
   "license": "MIT",
   "repository": "https://github.com/kamalyoussef84-droid/codex-claude-brief-review",
   "skills": "./skills/",
   "interface": {
-    "displayName": "Claude + Codex Review",
-    "shortDescription": "Compare answers, challenge assumptions and inspect evidence",
-    "longDescription": "Choose a quick second opinion or let Claude and Codex review the same material and exchange answers. Check corrections against the original pages in a local report. Live reviews use your signed-in CLIs and may incur charges.",
+    "displayName": "Claude + Codex Advisory Council",
+    "shortDescription": "Bring one decision to Claude and Codex",
+    "longDescription": "One advisory council for Claude and Codex. Compare independent views, check disagreements and get a recommendation. Live exchange requires a Codex connection.",
     "developerName": "Kamal Youssef",
     "category": "Productivity",
     "capabilities": [
@@ -21,9 +21,7 @@
     "composerIcon": "./assets/mark.svg",
     "brandColor": "#176893",
     "defaultPrompt": [
-      "Show the eight review choices and ask me to pick one.",
-      "Compare my selected files with Claude and Codex.",
-      "Run the offline drawing demo without sharing any files."
+      "Have Claude and Codex review my decision and challenge each other’s first answers."
     ]
   }
 }

@@ -1,14 +1,18 @@
-# Claude + Codex Review
+# Claude + Codex Advisory Council
 
-**Two independent answers. One automatic exchange.** Give Claude and Codex the same PDF, drawing, CSV or brief. The desktop tool sends both first answers back to both reviewers, then shows what changed and why.
+**[Download the council ZIP](https://github.com/kamalyoussef84-droid/codex-claude-brief-review/releases/latest/download/Claude-Codex-Council.zip)** · [دليل التثبيت بالعربي](https://kamalyoussef84-droid.github.io/codex-claude-brief-review/start-ar.html) · [Setup and troubleshooting](#install-the-plugins)
 
-[**Try the browser demo**](https://kamalyoussef84-droid.github.io/codex-claude-brief-review/#demo) · [**Watch the 20-second replay**](https://kamalyoussef84-droid.github.io/codex-claude-brief-review/#film) · [Install the plugins](#install-the-plugins) · [Read the original replies](docs/live-review.md)
+One skill, **joint-review**, for Claude and Cowork. Ask one question. Claude and Codex answer independently, then review each other's answers. Claude gives you a recommendation and explains where they still disagree.
+
+Upload the ZIP directly in [Claude Plugins](https://claude.ai/plugins) under **Add → Upload plugin**. Live use requires a signed-in Codex CLI. If Claude cannot find Codex, the desktop extension is inside the same download.
+
+[**Try the browser demo**](https://kamalyoussef84-droid.github.io/codex-claude-brief-review/#demo) · [**Watch the 20-second replay**](https://kamalyoussef84-droid.github.io/codex-claude-brief-review/#film) · [Read the original replies](docs/live-review.md)
 
 [![Claude and Codex both chose 175 badges. Watch the 20-second replay to see which calculation was wrong.](docs/cross-review.png)](https://kamalyoussef84-droid.github.io/codex-claude-brief-review/#film)
 
-**Try it without an account.** The browser demo replays a recorded review. Change the headcount to check the arithmetic. Live reviews use your own CLI accounts and can incur charges. [See what gets shared](SECURITY.md).
+**Try it without an account.** The browser demo replays a recorded review. Change the headcount to check the arithmetic. Live local reviews use your own CLI accounts and can incur charges. [See what gets shared](SECURITY.md).
 
-[Choose one of eight workflows](https://kamalyoussef84-droid.github.io/codex-claude-brief-review/choose.html) · [How replies travel](docs/how-it-works.md) · [Skills.sh](https://skills.sh/kamalyoussef84-droid/codex-claude-brief-review/claude-codex-review)
+[Try the advisory council](https://kamalyoussef84-droid.github.io/codex-claude-brief-review/choose.html) · [How replies travel](docs/how-it-works.md) · [Skills.sh](https://skills.sh/kamalyoussef84-droid/codex-claude-brief-review/claude-codex-review)
 
 [![Offline checks](https://github.com/kamalyoussef84-droid/codex-claude-brief-review/actions/workflows/test.yml/badge.svg)](https://github.com/kamalyoussef84-droid/codex-claude-brief-review/actions/workflows/test.yml) [![License MIT](https://img.shields.io/badge/license-MIT-3b8754)](LICENSE) [![Release](https://img.shields.io/github/v/release/kamalyoussef84-droid/codex-claude-brief-review)](https://github.com/kamalyoussef84-droid/codex-claude-brief-review/releases/latest)
 
@@ -33,94 +37,37 @@ One line in a [two-page comparison](examples/stand) can change an order. Both Co
 
 ## Install the plugins
 
-**Desktop edition** · Choose your local app. Both plugins ship the same eight workflows. [Download the installation bundle](https://github.com/kamalyoussef84-droid/codex-claude-brief-review/releases/download/v0.5.0/claude-codex-plugins-v0.5.0.zip) or install directly below.
+### Claude chat and Cowork
 
-The separate [Review Exchange directory source](https://github.com/kamalyoussef84-droid/codex-claude-brief-review/tree/claude-directory) provides the eight workflows as instructions inside Claude. Automatic exchange with Codex and HTML/CSV exports require the desktop edition below.
+1. [Download Claude-Codex-Council.zip](https://github.com/kamalyoussef84-droid/codex-claude-brief-review/releases/latest/download/Claude-Codex-Council.zip). Install and sign in to [Codex CLI](https://developers.openai.com/codex/cli/) on the computer running Claude Desktop.
+2. Open [Plugins](https://claude.ai/plugins) in Claude. Select **Add → Upload plugin** and choose the ZIP as it is. You should see just **joint-review** in the plugin. Disable your previous copy of this plugin if upgrading from the eight-skill version.
+3. In a new conversation type `/joint-review`, select it and ask your question. In a namespaced menu the command is `/peer-review:joint-review`.
 
-### Install the Claude Code plugin
+> Convene Claude and Codex. We expect 52 guests and want 6 spare seats. Is booking seven tables of eight enough?
 
-Open Claude Code and run these two lines separately.
+**If Claude reports no Codex connection**, extract the same ZIP and install `desktop/Codex-Connector.mcpb` from Claude Desktop under **Settings → Desktop app → Extensions → Manage → Advanced settings → Install extension**. Review its access first. Start a new conversation after it shows **Enabled**. Skip the extension if the connector already works.
+
+[Local Cowork](https://claude.com/docs/plugins/platform-support) can load the built-in plugin server with Node.js 22+ and a signed-in Codex CLI. Classic chat skips that server. The [desktop extension](https://claude.com/docs/connectors/custom/add-unlisted) runs with your local permissions and adds zero skills. Claude Desktop can supply its Node runtime. A web-only session needs a connected reviewer or a supplied answer. [Some accounts combine chat and Cowork](https://support.claude.com/en/articles/16761823-claude-cowork-and-chat-are-one-claude).
+
+**Verify the exchange.** Expand the tool activity to see a local preview, an independent Codex answer and a second answer after Codex receives both initial views. Live requests send selected text to OpenAI and may incur charges. See [data sharing](SECURITY.md). The document reports below use the separate CLI engine.
+
+### Local Claude Code or Codex
+
+For a local coding session with the full report engine, install from the marketplace containing this version.
 
 ```text
 /plugin marketplace add kamalyoussef84-droid/codex-claude-brief-review
 /plugin install peer-review@kamal-review-tools
 ```
 
-Start a fresh local session or use `/reload-plugins`. Type `/peer-review:` and select a workflow. The original standalone `/claude-codex-review` skill can stay installed. The plugin adds eight namespaced entries.
-
-| Claude Code menu | Purpose |
-| --- | --- |
-| `/peer-review:ask-claude` | Get a single independent answer from Claude |
-| `/peer-review:joint-review` | Compare independent answers and track corrections |
-| `/peer-review:ai-debate` | Challenge a decision against its strongest objection |
-| `/peer-review:document-review` | Check claims against pages, tables and source text |
-| `/peer-review:drawing-review` | Inspect dimensions, callouts and revision conflicts |
-| `/peer-review:evidence-report` | Build a claim-by-claim table with source links |
-| `/peer-review:second-opinion` | Check an existing answer for overlooked assumptions |
-| `/peer-review:brainstorm-together` | Generate alternatives and choose a small experiment |
-
-Try `/peer-review:drawing-review Run the offline drawing demo.` This uses fictional files and scripted reviewer replies. For mouse selection, open the [review picker](https://kamalyoussef84-droid.github.io/codex-claude-brief-review/choose.html), choose **Claude Code**, click a card and paste the request into your local session.
-
-For the ZIP installation, extract the bundle and add its inner `claude-codex-review` folder as a local marketplace with `/plugin marketplace add ./claude-codex-review` from the extraction directory. Then install the same plugin as above. Keep the hidden marketplace directories intact.
-
-**Ask Claude** requests a separate Claude review even inside Claude Code. **Joint Review** uses both signed-in CLIs. See [document setup](#document-setup) for the renderer and [data flow](SECURITY.md) before sharing files. These steps target local Claude Code sessions.
-
-### Install the Codex plugin
-
-[Open the review picker](https://kamalyoussef84-droid.github.io/codex-claude-brief-review/choose.html) · [Inspect the plugin](plugins/claude-codex-review) · [View the marketplace](.agents/plugins/marketplace.json)
-
-In Codex, add **kamalyoussef84-droid/codex-claude-brief-review** as a Git marketplace if your Plugins view offers that option. Select **Kamal Review Tools → Claude + Codex Review** and install. You can also install from a terminal with a recent Codex CLI.
+In Claude Code use `/peer-review:joint-review`. In local Codex use the same one-skill plugin through its marketplace.
 
 ```sh
 codex plugin marketplace add kamalyoussef84-droid/codex-claude-brief-review
 codex plugin add claude-codex-review@kamal-review-tools
 ```
 
-Start a fresh local Codex chat. Choose a skill in the composer or click a card in the [review picker](https://kamalyoussef84-droid.github.io/codex-claude-brief-review/choose.html) and paste the request. Attach the material you intend to share. The picker also works offline if you save [choose.html](docs/choose.html). Selecting a card copies text only.
-
-| Choose | What you get |
-| --- | --- |
-| **Ask Claude** | Get a single independent answer from Claude |
-| **Joint Review** | Compare independent answers and track corrections |
-| **AI Debate** | Challenge a decision against its strongest objection |
-| **Document Review** | Check claims against pages, tables and source text |
-| **Drawing Review** | Inspect dimensions, callouts and revision conflicts |
-| **Evidence Report** | Build a claim-by-claim table with source links |
-| **Second Opinion** | Check an existing answer for overlooked assumptions |
-| **Brainstorm Together** | Generate alternatives and choose a small experiment |
-
-**Before a live run** install Node.js 22+, sign in to each requested CLI and follow [document setup](#document-setup) for PDF or image work. Account charges may apply. With two reviewers, both providers receive the selected material and each other’s replies. For a local test ask for the scripted drawing demo. The plugin runs locally and includes no background services or automatic uploads.
-
-The marketplace is distributed through this repository. For a single general-purpose skill, use the standalone package below.
-
-## Install the skill
-
-For Claude Code and Codex together, run this in your project folder with Node.js 22+ and npm. Inspect the [skill source](skills/claude-codex-review) and the [Skills CLI](https://github.com/vercel-labs/skills) first.
-
-```sh
-npx skills add https://github.com/kamalyoussef84-droid/codex-claude-brief-review/tree/main/skills/claude-codex-review -a claude-code -a codex
-```
-
-This installs the skill in the project. Choose one installation method per host. The ZIP and pinned installer below are alternatives.
-
-[Download the skill ZIP](https://github.com/kamalyoussef84-droid/codex-claude-brief-review/releases/download/v0.5.0/claude-codex-review.zip) · [Inspect the skill](skills/claude-codex-review/SKILL.md) · [Installation and troubleshooting](docs/skill.md)
-
-**Codex** · Paste this request into Codex with the built-in skill installer available.
-
-```text
-Use $skill-installer to install https://github.com/kamalyoussef84-droid/codex-claude-brief-review/tree/v0.5.0/skills/claude-codex-review
-```
-
-**Claude Code** · Extract the ZIP and copy the entire `claude-codex-review` folder into `~/.claude/skills/`. Keep `SKILL.md`, `agents/` and `scripts/` together.
-
-Start a new session and try the offline text demo with Node.js 22 or later.
-
-| App | Prompt |
-|---|---|
-| Codex | `$claude-codex-review Run the offline text demo. No live calls.` |
-| Claude Code | `/claude-codex-review Run the offline text demo. No live calls.` |
-
-Document reviews also require [two Python packages](docs/skill.md#enable-pdfs-and-images). Live reviews use the selected CLI accounts and may incur charges. Review [what is shared](SECURITY.md) before sending files.
+In Codex use `$joint-review`. Both local routes require Node.js 22+ and signed-in CLIs for live reviews. The [document setup](#document-setup) enables PDF and image review. The [standalone skill](docs/skill.md) remains a separate installation option for existing CLI users. Install only one route per host.
 
 ## Try the example
 
@@ -233,6 +180,8 @@ Both reviewers see the same statements and sources. They answer independently. T
 Use `--rounds 0` for independent document reviews only. The default is one cross-review. Runs stop on a failed call and retain partial results. There are no automatic retries. [Document protocol and limits](docs/document-review.md) · [How the short brief workflow works](docs/how-it-works.md)
 
 ## Development
+
+Build the release with `python scripts/build-council.py`. The uploadable ZIP is written to `dist/`. The build uses only the Python standard library.
 
 ```sh
 node --test

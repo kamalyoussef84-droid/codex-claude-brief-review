@@ -1,4 +1,0 @@
-interface:
-  display_name: "AI Debate"
-  short_description: "Challenge a decision against its strongest objection"
-  default_prompt: "Use $ai-debate. Have Claude and Codex challenge my proposal and compare objections, revisions and decision criteria."

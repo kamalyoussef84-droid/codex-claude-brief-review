@@ -1,11 +1,13 @@
 {
   "name": "codex-claude-brief-review",
-  "version": "0.5.0",
+  "version": "0.6.0",
   "license": "MIT",
   "private": true,
-  "description": "Compare Codex and Claude reviews of documents, drawings and briefs with quotes, visual evidence and a portable report.",
+  "description": "One advisory council for Claude and Codex. Compare independent views, check disagreements and get a recommendation. Live exchange requires a Codex connection.",
   "type": "module",
-  "engines": { "node": ">=22" },
+  "engines": {
+    "node": ">=22"
+  },
   "scripts": {
     "test": "node --test",
     "demo": "node relay.mjs demo",

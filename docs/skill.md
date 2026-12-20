@@ -1,6 +1,6 @@
 # Claude + Codex Review
 
-For eight separate workflows, [install the Claude Code or Codex plugin](../README.md#install-the-plugins). This guide covers the standalone skill.
+For Claude chat or Cowork, [install the advisory council](../README.md#install-the-plugins). This guide covers the separate standalone CLI skill. Choose one installation per host.
 
 Use one skill to ask the other reviewer for a second opinion or compare two independent reviews. Install it once per assistant. The portable folder contains the Brief Review engine and fictional examples. It does not need a running server or a second open chat.
 

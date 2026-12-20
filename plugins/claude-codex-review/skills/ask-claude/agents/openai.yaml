@@ -1,4 +1,0 @@
-interface:
-  display_name: "Ask Claude"
-  short_description: "Get a single independent answer from Claude"
-  default_prompt: "Use $ask-claude. Ask Claude to review my selected question and explain what I should check."

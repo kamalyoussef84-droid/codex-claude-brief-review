@@ -1,4 +1,4 @@
 interface:
-  display_name: "Joint Review"
-  short_description: "Compare independent answers and track corrections"
-  default_prompt: "Use $joint-review. Have Claude and Codex review my selected brief independently, then exchange answers and identify corrections."
+  display_name: "Claude + Codex Advisory Council"
+  short_description: "Get one recommendation from Claude and Codex"
+  default_prompt: "Use $joint-review to convene Claude and Codex on my decision, compare their answers and recommend a next step."

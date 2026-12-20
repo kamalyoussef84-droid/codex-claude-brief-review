@@ -1,4 +1,0 @@
-interface:
-  display_name: "Document Review"
-  short_description: "Check claims against pages, tables and source text"
-  default_prompt: "Use $document-review. Have Claude and Codex verify the attached documents and cite the source for each finding."

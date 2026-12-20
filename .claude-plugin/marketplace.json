@@ -1,6 +1,6 @@
 {
   "name": "kamal-review-tools",
-  "description": "Independent reviews and evidence checks with Claude Code and Codex.",
+  "description": "One advisory council for Claude and Codex. Compare independent views, check disagreements and get a recommendation. Live exchange requires a Codex connection.",
   "owner": {
     "name": "Kamal Youssef"
   },
@@ -8,7 +8,7 @@
     {
       "name": "peer-review",
       "source": "./plugins/claude-codex-review",
-      "description": "Eight review workflows for Claude Code and Codex with automatic reply exchange and source checks."
+      "description": "One advisory council for Claude and Codex. Compare independent views, check disagreements and get a recommendation. Live exchange requires a Codex connection."
     }
   ]
 }
