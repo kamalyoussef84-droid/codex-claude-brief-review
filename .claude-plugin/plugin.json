@@ -1,7 +1,7 @@
 {
   "name": "review-exchange",
-  "version": "0.5.2",
-  "description": "Review decisions, PDFs and drawings in Claude. Compare supplied Codex answers, challenge assumptions and trace corrections to sources across eight workflows.",
+  "version": "0.6.1",
+  "description": "Compare independent Claude and Codex recommendations in one review. Live exchange sends selected text to OpenAI through your signed-in local Codex CLI.",
   "author": {
     "name": "Kamal Youssef"
   },
@@ -9,10 +9,9 @@
   "repository": "https://github.com/kamalyoussef84-droid/codex-claude-brief-review",
   "license": "MIT",
   "keywords": [
+    "council",
     "review",
-    "evidence",
-    "pdf",
-    "drawings",
+    "decision",
     "codex"
   ],
   "privacyPolicyUrl": "https://github.com/kamalyoussef84-droid/codex-claude-brief-review/blob/claude-directory/PRIVACY.md",

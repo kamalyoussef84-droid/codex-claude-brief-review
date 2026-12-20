@@ -1,19 +1,21 @@
 # Review Exchange
 
-Eight workflows for reviewing a decision against the information behind it. Choose Joint Review, Second Opinion, Ask Claude, AI Debate, Brainstorm Together, Document Review, Drawing Review or Evidence Report.
+One advisory council skill, **joint-review**, compares Claude and Codex recommendations. Claude records its first view, asks Codex for an independent answer, then checks both views in one exchange. The report states what changed and what remains uncertain.
 
-## Try it in Claude
+## Use the council
 
-- **Second Opinion** — “We need 144 badges and eight spares. Packs hold 25. Check my claim that buying 175 leaves only 23 blanks.”
-- **Drawing Review** — “Sheet K-02 says 14 mm at Detail A. The brief requires 16 mm. Report the conflict and what to verify before ordering.”
-- **Evidence Report** — “Three stands cost $240 each. Our budget is $750. Is the budget met? Is assembly included? Label missing evidence.”
+Select `joint-review` and provide a short question in the conversation. Choose exactly which text to share. For live exchange, use a local session that supports the plugin's MCP server with Node.js 22+ and a signed-in Codex CLI (supported baseline 0.173.0). Each live review makes two requests to OpenAI using your account and may consume paid quota. Review the proposed text and permissions. Choose **Allow once** when prompted.
 
-Expect 31 blank badges, a 2 mm discrepancy and a $30 margin with assembly unresolved.
+A preview checks whether the CLI can be located. It does not test sign-in or quota. If no compatible connection is available, supply a genuine Codex reply for a labeled manual comparison. The skill reports an incomplete council if a reviewer is missing. The server accepts text only. A chat without a local connection cannot start the CLI.
 
-## How the editions differ
+## Try three fictional questions
 
-The directory edition works in Claude. It compares supplied answers, including existing Codex replies, and returns Markdown. If only one answer is available, Claude can provide a labeled self-check. For unclear drawings, include a legible crop and the full sheet.
+- **Deadline** — “Compare these two offers with Codex. We need delivery within four days. A costs 840 and takes six days. B costs 913 and takes four. Which offer qualifies? I authorize this text and both opinions for one exchange.” The result should exclude A and identify that B has no schedule margin.
+- **Quantity** — “Ask the council whether seven tables of eight seats are enough for 52 guests and six spare seats. Share this question and the two initial opinions with Codex once.” The result should identify two missing seats.
+- **Uncertainty** — “Compare these supplied opinions only. Claude says three stands at $240 fit a $750 budget. Codex says delivery is unknown. Could both be right? Do not contact a provider.” The available margin is $30, and the delivered cost is unresolved.
 
-The [desktop project](https://github.com/kamalyoussef84-droid/codex-claude-brief-review) includes the automatic Claude–Codex exchange, local rendering, HTML and CSV exports. Those features belong to the desktop edition only.
+## Version 0.6.1
 
-[Privacy](PRIVACY.md) · [Support](https://github.com/kamalyoussef84-droid/codex-claude-brief-review/issues) · [MIT license](LICENSE)
+This release replaces eight earlier workflows with one council. It adds the local `consult_codex` tool. The tool retains the first reply in process memory for up to ten minutes. A single exchange requires the original question and the matching one-use session identifier. After a restart or a failed exchange, verify what completed before starting again. Each input text field is limited to 32 KiB in UTF-8.
+
+[Privacy and data flow](PRIVACY.md) · [Support](https://github.com/kamalyoussef84-droid/codex-claude-brief-review/issues) · [MIT license](LICENSE)
