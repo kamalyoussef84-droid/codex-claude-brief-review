@@ -39,15 +39,23 @@ One line in a [two-page comparison](examples/stand) can change an order. Both Co
 
 ### Claude chat and Cowork
 
+**Upgrading from 0.6.0?** Replace the plugin. If you installed the desktop extension, update it from `desktop/Codex-Connector.mcpb` in the same ZIP, even if the old connector still responds. Open a fresh conversation. The preview must mention `session_id` before you start a paid review. An older connector cannot complete the new exchange.
+
+**Codex CLI** — The minimum version we support for the desktop connector is **0.173.0**, the baseline used for the earlier live test. Older versions are unverified. Check `codex --version` and update the CLI if it rejects a required option. The preview only locates the executable.
+
 1. [Download Claude-Codex-Council.zip](https://github.com/kamalyoussef84-droid/codex-claude-brief-review/releases/latest/download/Claude-Codex-Council.zip). Install and sign in to [Codex CLI](https://developers.openai.com/codex/cli/) on the computer running Claude Desktop.
 2. Open [Plugins](https://claude.ai/plugins) in Claude. Select **Add → Upload plugin** and choose the ZIP as it is. You should see just **joint-review** in the plugin. Disable your previous copy of this plugin if upgrading from the eight-skill version.
 3. In a new conversation type `/joint-review`, select it and ask your question. In a namespaced menu the command is `/peer-review:joint-review`.
 
 > Convene Claude and Codex. We expect 52 guests and want 6 spare seats. Is booking seven tables of eight enough?
 
-**If Claude reports no Codex connection**, extract the same ZIP and install `desktop/Codex-Connector.mcpb` from Claude Desktop under **Settings → Desktop app → Extensions → Manage → Advanced settings → Install extension**. Review its access first. Start a new conversation after it shows **Enabled**. Skip the extension if the connector already works.
+**If Claude reports no Codex connection**, extract the same ZIP and install `desktop/Codex-Connector.mcpb` from Claude Desktop under **Settings → Desktop app → Extensions → Manage → Advanced settings → Install extension**. Review its access first. Start a new conversation after it shows **Enabled**. Skip the extension if the plugin server already works and no older extension is enabled.
 
 [Local Cowork](https://claude.com/docs/plugins/platform-support) can load the built-in plugin server with Node.js 22+ and a signed-in Codex CLI. Classic chat skips that server. The [desktop extension](https://claude.com/docs/connectors/custom/add-unlisted) runs with your local permissions and adds zero skills. Claude Desktop can supply its Node runtime. A web-only session needs a connected reviewer or a supplied answer. [Some accounts combine chat and Cowork](https://support.claude.com/en/articles/16761823-claude-cowork-and-chat-are-one-claude).
+
+The desktop connector sends text only. The brief and Claude's answer each have a 32 KiB UTF-8 limit. Select relevant excerpts from large documents. Codex cannot inspect an attached drawing through this tool. The connector requests concise answers of up to 180 words. For per-call control, review the arguments and choose **Allow once** when prompted. The model's authorization flag alone cannot verify permission.
+
+The initial reply includes a one-use session ID. The same connector holds the brief and reply in memory for up to ten minutes. If the connector restarts or the exchange fails, stop and review what completed before authorizing another request.
 
 **Verify the exchange.** Expand the tool activity to see a local preview, an independent Codex answer and a second answer after Codex receives both initial views. Live requests send selected text to OpenAI and may incur charges. See [data sharing](SECURITY.md). The document reports below use the separate CLI engine.
 
@@ -195,7 +203,7 @@ Offline tests cover both adapters, review ordering, document parsing, scan handl
 
 Multi-agent debate has been studied in [Du et al. (2023)](https://arxiv.org/abs/2305.14325). Related projects include [OpenAI's Codex plugin for Claude Code](https://github.com/openai/codex-plugin-cc), [codex-debate](https://github.com/octanevz/codex-debate) and [a file-based dual review skill](https://github.com/Serg2000Mr/claude-codex-review-skill).
 
-Claude + Codex Review is an independent project. It requires no MCP server or editor plugin and is unaffiliated with OpenAI and Anthropic.
+Claude + Codex Review is an independent project. Its standalone CLI can run without an MCP server or editor plugin. The project is unaffiliated with OpenAI and Anthropic.
 
 ## License
 

@@ -24,7 +24,7 @@ async function handle(line) {
   if (!['string','number'].includes(typeof id)) return error(null,-32600,'Invalid id.');
   if (method==='initialize') return result(id,{
     protocolVersion:versions.includes(params?.protocolVersion)?params.protocolVersion:versions[0],
-    capabilities:{tools:{}},serverInfo:{name:'advisory-council',version:'0.6.0'}
+    capabilities:{tools:{}},serverInfo:{name:'advisory-council',version:'0.6.1'}
   });
   if (method==='ping') return result(id,{});
   if (method==='tools/list') return result(id,{tools:[tool]});

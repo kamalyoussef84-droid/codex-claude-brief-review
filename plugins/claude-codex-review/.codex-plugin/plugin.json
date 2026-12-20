@@ -1,6 +1,6 @@
 {
   "name": "claude-codex-review",
-  "version": "0.6.0",
+  "version": "0.6.1",
   "description": "One advisory council for Claude and Codex. Compare independent views, check disagreements and get a recommendation. Live exchange requires a Codex connection.",
   "license": "MIT",
   "repository": "https://github.com/kamalyoussef84-droid/codex-claude-brief-review",

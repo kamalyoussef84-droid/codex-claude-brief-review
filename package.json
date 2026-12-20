@@ -1,6 +1,6 @@
 {
   "name": "codex-claude-brief-review",
-  "version": "0.6.0",
+  "version": "0.6.1",
   "license": "MIT",
   "private": true,
   "description": "One advisory council for Claude and Codex. Compare independent views, check disagreements and get a recommendation. Live exchange requires a Codex connection.",

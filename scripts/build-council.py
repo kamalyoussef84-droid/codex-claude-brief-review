@@ -35,7 +35,7 @@ def build(dest):
     version = manifest['version']
     code = {key: read(key) for key in (
         'LICENSE', 'council/server.mjs', 'council/consult.mjs',
-        'scripts/engine/lib/providers.mjs', 'scripts/engine/lib/review.mjs')}
+        'scripts/engine/lib/cli.mjs')}
     # Account upload needs no local CLI guide, standalone skills or marketplace.
     article = read(SKILL).decode('utf-8')
     start = article.index('## In local Claude Code or Codex')

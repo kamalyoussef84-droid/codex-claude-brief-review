@@ -4,7 +4,7 @@ import {spawnSync} from 'node:child_process';
 import {readFileSync} from 'node:fs';
 import {fileURLToPath} from 'node:url';
 import {join} from 'node:path';
-import {consult,tool} from '../plugins/claude-codex-review/council/consult.mjs';
+import {consult,tool,createCouncil} from '../plugins/claude-codex-review/council/consult.mjs';
 
 const root=fileURLToPath(new URL('../plugins/claude-codex-review/',import.meta.url));
 const brief='عندنا ٥٢ ضيف و٦ كراسي احتياطية. هل تكفي ٧ ترابيزات في ٨ كراسي؟';
@@ -26,20 +26,76 @@ test('a preview and invalid requests never contact a reviewer',async()=>{
   assert.equal(calls,0);
 });
 
-test('live stages send the same brief, then only the two initial opinions alongside it',async()=>{
+test('initial binds one exact brief and the actual reply to a single exchange',async()=>{
   const sent=[];
-  const deps={find,send:async(name,prompt,{command})=>{
-    assert.equal(name,'codex');
+  const deps={find,send:async(prompt,{command})=>{
     assert.deepEqual(command,find());
     sent.push(JSON.parse(prompt.split('DATA (JSON)\n')[1]));
-    return sent.length===1?'56 seats':'58 required';
+    return sent.length===1?'56 seats\n':'58 required';
   }};
   const args={brief,authorized:true};
-  const first=await consult({...args,stage:'initial'},deps);
-  const pair={claude_answer:'We need 58.',codex_answer:first};
-  const second=await consult({...args,...pair,stage:'exchange'},deps);
-  assert.deepEqual(sent,[{brief},{brief,...pair}]);
-  assert.equal(second,'58 required');
+  const exchange={...args,stage:'exchange',claude_answer:'We need 58.'};
+  await assert.rejects(consult(exchange,deps),/active session/);
+  const first=JSON.parse(await consult({...args,stage:'initial'},deps));
+  assert.equal(first.codex_answer,'56 seats\n');
+  assert.match(first.session_id,/^[\da-f-]{36}$/);
+  const request={...exchange,session_id:first.session_id};
+  for(const bad of [
+    {...request,authorized:false},{...request,session_id:'unknown'},
+    {...request,brief:brief+' '},{...request,codex_answer:first.codex_answer},
+    {...request,codex_answer:'fabricated'}, {...request,stage:'initial'},
+    {...request,claude_answer:''}, {...request,claude_answer:'س'.repeat(16385)}
+  ]) await assert.rejects(consult(bad,deps));
+  assert.equal(sent.length,1);
+  const second=consult(request,deps);
+  await assert.rejects(consult(request,deps),/active session/);
+  assert.equal(await second,'58 required');
+  await assert.rejects(consult(request,deps),/active session/);
+  assert.deepEqual(sent,[{brief},{brief,claude_answer:'We need 58.',codex_answer:'56 seats\n'}]);
+});
+
+test('independent sessions cannot be swapped, revived after restart, expired or retried on failure',async()=>{
+  let time=0,calls=0;
+  const review=createCouncil({now:()=>time});
+  const deps={find,send:async()=>{calls++;return 'first '+calls;}};
+  const initial={stage:'initial',authorized:true,brief};
+  const a=JSON.parse(await review(initial,deps));
+  const b=JSON.parse(await review({...initial,brief:'Other'},deps));
+  assert.notEqual(a.session_id,b.session_id);
+  const exchange={stage:'exchange',authorized:true,brief,claude_answer:'A',session_id:a.session_id};
+  await assert.rejects(createCouncil()(exchange,deps),/active session/);
+  await assert.rejects(review({...exchange,session_id:b.session_id},deps),/active session/);
+  assert.equal(calls,2);
+  await assert.rejects(review(exchange,{find,send:async()=>{throw new Error('Cancelled');}}),/Cancelled/);
+  await assert.rejects(review(exchange,deps),/active session/);
+  time=600000;
+  await assert.rejects(review({...exchange,session_id:b.session_id,brief:'Other'},deps),/active session/);
+  assert.equal(calls,2);
+});
+
+test('byte limits agree with the schema for Arabic, ASCII and mixed UTF-8 text',async()=>{
+  for(const text of ['س'.repeat(16383)+'1','🌱'.repeat(8191)+'ا1']){
+    assert.equal(Buffer.byteLength(text),32767);
+    assert.match(await consult({brief:text},{find}),/No calls/);
+  }
+  for(const text of ['س'.repeat(16384),'a'.repeat(32768),'🌱'.repeat(8191)+'اب']) {
+    assert.equal(Buffer.byteLength(text),32768);
+    assert.match(await consult({brief:text},{find}),/No calls/);
+    await assert.rejects(consult({brief:text+'a'},{find}),/32,768 bytes/);
+  }
+  for(const key of ['brief','claude_answer']){
+    const prop=tool.inputSchema.properties[key];
+    assert.match(prop.description,/32 KiB/);
+    assert.equal(prop.maxLength,undefined);
+  }
+  assert.equal(tool.inputSchema.properties.codex_answer,undefined);
+  await assert.rejects(consult({brief:'\ud800'},{find}),/UTF-8/);
+});
+
+test('a cancelled first pass never mints a session',async()=>{
+  const control=new AbortController();
+  const send=async()=>{control.abort();return 'too late';};
+  await assert.rejects(consult({brief,stage:'initial',authorized:true},{find,send,signal:control.signal}),/Interrupted/);
 });
 
 test('a failed consultation surfaces the error without retry or simulated advice',async()=>{
@@ -90,6 +146,8 @@ with TemporaryDirectory() as tmp:
     build(Path(tmp))
     with ZipFile(Path(tmp) / 'Claude-Codex-Council.zip') as outer:
         assert [p for p in outer.namelist() if p.endswith('SKILL.md')] == ['skills/joint-review/SKILL.md']
+        assert [p for p in outer.namelist() if p.startswith('scripts/')] == ['scripts/engine/lib/cli.mjs']
+        assert b'session_id' in outer.read('skills/joint-review/SKILL.md')
         assert all(p in outer.namelist() for p in ('Start-AR.html', '.mcp.json', 'README.md'))
         plugin = json.loads(outer.read('.claude-plugin/plugin.json'))
         assert plugin['version'] == json.loads(Path('package.json').read_text(encoding='utf-8'))['version']
@@ -107,4 +165,17 @@ with TemporaryDirectory() as tmp:
     cwd:fileURLToPath(new URL('../',import.meta.url)),encoding:'utf8',timeout:15000
   });
   assert.equal(result.status,0,result.stderr||String(result.error));
+});
+
+test('pending answers have bounded storage and exact, non-normalized brief matching',async()=>{
+  const review=createCouncil();
+  const deps={find,send:async()=> 'answer'};
+  const first={stage:'initial',authorized:true,brief:'café'};
+  const ids=[];
+  for(let i=0;i<33;i++) ids.push(JSON.parse(await review(first,deps)).session_id);
+  const request={...first,stage:'exchange',claude_answer:'opinion',session_id:ids[0]};
+  await assert.rejects(review(request,deps),/active session/);
+  request.session_id=ids[1];
+  await assert.rejects(review({...request,brief:first.brief.normalize('NFD')},deps),/active session/);
+  assert.equal(await review(request,deps),'answer');
 });
