@@ -1,7 +1,7 @@
 {
   "name": "review-exchange",
   "version": "0.6.1",
-  "description": "Compare independent Claude and Codex recommendations in one review. Live exchange sends selected text to OpenAI through your signed-in local Codex CLI.",
+  "description": "Compare Claude's recommendation with a Codex reply you paste in. Check the numbers, exchange feedback manually and see what changed in one joint review.",
   "author": {
     "name": "Kamal Youssef"
   },

@@ -1,21 +1,22 @@
 # Review Exchange
 
-One advisory council skill, **joint-review**, compares Claude and Codex recommendations. Claude records its first view, asks Codex for an independent answer, then checks both views in one exchange. The report states what changed and what remains uncertain.
+Use **joint-review** to compare Claude's recommendation with a Codex answer you paste into the conversation. This directory edition contains one skill. It runs entirely in the conversation and has no connector. It cannot contact Codex automatically.
 
-## Use the council
+## Try one question
 
-Select `joint-review` and provide a short question in the conversation. Choose exactly which text to share. For live exchange, use a local session that supports the plugin's MCP server with Node.js 22+ and a signed-in Codex CLI (supported baseline 0.173.0). Each live review makes two requests to OpenAI using your account and may consume paid quota. Review the proposed text and permissions. Choose **Allow once** when prompted.
+1. Select **joint-review** and ask, “We need delivery within four days. Offer A costs 840 and arrives in six days. Offer B costs 913 and arrives in four days. Which offer qualifies?”
+2. Claude records its recommendation and gives you a neutral brief. If you want an independent answer, check the text before sharing it with Codex yourself. Paste its reply back into Claude.
+3. Review the comparison. For one exchange, take the follow-up with both opinions to Codex and paste its response back. Claude identifies what changed, any remaining disagreement and the evidence behind the recommendation.
 
-A preview checks whether the CLI can be located. It does not test sign-in or quota. If no compatible connection is available, supply a genuine Codex reply for a labeled manual comparison. The skill reports an incomplete council if a reviewer is missing. The server accepts text only. A chat without a local connection cannot start the CLI.
+B meets the deadline exactly. A is cheaper but arrives two days late. If no Codex answer is available, expect an incomplete review.
 
-## Try three fictional questions
+## Two more examples
 
-- **Deadline** — “Compare these two offers with Codex. We need delivery within four days. A costs 840 and takes six days. B costs 913 and takes four. Which offer qualifies? I authorize this text and both opinions for one exchange.” The result should exclude A and identify that B has no schedule margin.
-- **Quantity** — “Ask the council whether seven tables of eight seats are enough for 52 guests and six spare seats. Share this question and the two initial opinions with Codex once.” The result should identify two missing seats.
-- **Uncertainty** — “Compare these supplied opinions only. Claude says three stands at $240 fit a $750 budget. Codex says delivery is unknown. Could both be right? Do not contact a provider.” The available margin is $30, and the delivered cost is unresolved.
+- **Check capacity.** “We have seven tables of eight seats for 52 guests and six spare places. I was told seven tables are enough. Check the numbers.” The plan is two seats short.
+- **Test an assumption.** “Compare these sample opinions. One says three stands at $240 fit a $750 budget. The other says delivery is unknown. Could both be right?” The margin before delivery is $30. The delivered cost is unresolved.
 
 ## Version 0.6.1
 
-This release replaces eight earlier workflows with one council. It adds the local `consult_codex` tool. The tool retains the first reply in process memory for up to ten minutes. A single exchange requires the original question and the matching one-use session identifier. After a restart or a failed exchange, verify what completed before starting again. Each input text field is limited to 32 KiB in UTF-8.
+One advisory council replaces eight workflows. This edition uses text you choose to share manually. The separate [desktop project](https://github.com/kamalyoussef84-droid/codex-claude-brief-review) supports a live exchange through a local connector and a signed-in Codex CLI. Those components are outside this directory package.
 
-[Privacy and data flow](PRIVACY.md) · [Support](https://github.com/kamalyoussef84-droid/codex-claude-brief-review/issues) · [MIT license](LICENSE)
+[Privacy](PRIVACY.md) · [Support](https://github.com/kamalyoussef84-droid/codex-claude-brief-review/issues) · [MIT license](LICENSE)
